@@ -951,7 +951,12 @@
     },
     {
         "id": "ai_debate",
-        "status": "next",
+"status": "past",
+"eventType": "דיבייט מלא:",
+"results": {
+"sideA": {"votes": 33, "color": "#90ED7D"},
+"sideB": {"votes": 40, "color": "#7CB5EC"}
+},
         "date": "30/11/2026",
         "title": "במסלולו הנוכחי, AI יגרום לאנושות יותר נזק מתועלת",
         "motion": "במסלולו הנוכחי, AI יגרום לאנושות יותר נזק מתועלת",
