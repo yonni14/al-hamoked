@@ -1071,6 +1071,21 @@ html[dir="ltr"] .hero-alignment {
     border: 2px solid var(--border-soft);
 }
 
+.speaker-placeholder {
+    flex: 1;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e2e8f0;
+    border: 2px solid var(--border-soft);
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
 .speaker-info p {
     font-size: 1.15rem;
     font-weight: 700;
