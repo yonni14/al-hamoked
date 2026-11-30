@@ -1016,7 +1016,7 @@
     },
     {
         "id": "gender_segregation_academia",
-"status": "next", "locationName": "متحف الكنيست، شارع الملك جورج 24، القدس", "locationLink": "https://maps.google.com/?q=%D7%94%D7%9E%D7%9C%D7%9A+%D7%92%27%D7%95%D7%A8%D7%92%27+24%2C+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "registerLink": "https://knesset-museum.smarticket.co.il/event/14253", "timeline": [{"time": "19:30", "title": "التجمع", "desc": "متحف الكنيست، شارع الملك جورج 24، القدس"}, {"time": "20:00", "title": "مناظرة", "type": "debate_core"}, {"time": "21:30", "title": "إلى السطح", "desc": "بيتزا وبيرة وحوار مفتوح مع المتحدثين"}],
+"status": "next", "locationName": "متحف الكنيست، شارع الملك جورج 24، القدس", "locationLink": "https://maps.google.com/?q=%D7%94%D7%9E%D7%9C%D7%9A+%D7%92%27%D7%95%D7%A8%D7%92%27+24%2C+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "registerLink": "https://knesset-museum.smarticket.co.il/event/14253", "timeline": [{"time": "19:30", "title": "التجمع", "desc": "متحف الكنيست، شارع الملك جورج 24، القدس"}, {"time": "20:00", "title": "مناظرة", "type": "debate_core"}, {"time": "21:30", "title": "إلى السطح", "desc": "بيتزا وبيرة"}],
         "title": "الفصل بين الجنسين في الأوساط الأكاديمية",
         "motion": "على الجامعات العامة في إسرائيل السماح بالدراسة مع الفصل بين الجنسين من أجل دمج الحريديم في الاقتصاد والمجتمع.",
         "speakersStatus": "",
@@ -1033,7 +1033,8 @@
                     },
                     {
                         "name": "TBA",
-                        "placeholder": true
+"placeholder": true,
+"img": "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23243b4a'/%3E%3Ctext%20x='50'%20y='71'%20font-size='62'%20font-family='Arial,sans-serif'%20font-weight='700'%20text-anchor='middle'%20fill='%23e6edf2'%3E%3F%3C/text%3E%3C/svg%3E"
                     }
                 ]
             },
