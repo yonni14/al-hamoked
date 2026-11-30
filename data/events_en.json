@@ -1016,7 +1016,7 @@
     },
     {
         "id": "gender_segregation_academia",
-"status": "next", "locationName": "Knesset Museum, 24 King George St., Jerusalem", "locationLink": "https://maps.google.com/?q=%D7%94%D7%9E%D7%9C%D7%9A+%D7%92%27%D7%95%D7%A8%D7%92%27+24%2C+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "registerLink": "https://knesset-museum.smarticket.co.il/event/14253", "timeline": [{"time": "19:30", "title": "Arrival", "desc": "Knesset Museum, 24 King George St., Jerusalem"}, {"time": "20:00", "title": "Debate", "type": "debate_core"}, {"time": "21:30", "title": "Up to the rooftop", "desc": "Pizza and beer"}],
+"status": "next", "locationName": "Knesset Museum, 24 King George St., Jerusalem", "locationLink": "https://maps.google.com/?q=%D7%94%D7%9E%D7%9C%D7%9A+%D7%92%27%D7%95%D7%A8%D7%92%27+24%2C+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "registerLink": "https://knesset-museum.smarticket.co.il/event/14253", "timeline": [{"time": "19:30", "title": "Arrival", "desc": "Knesset Museum, 24 King George St., Jerusalem"}, {"time": "20:00", "title": "Debate", "type": "debate_core"}, {"time": "21:30", "title": "Up to the rooftop", "desc": "Pizza, beer and informal conversation with the speakers"}],
         "title": "Gender Segregation in Academia",
         "motion": "Israeli public universities should permit gender-segregated studies to integrate Haredim into the economy and society.",
         "speakersStatus": "",
