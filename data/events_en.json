@@ -950,7 +950,12 @@
     },
     {
         "id": "ai_debate",
-        "status": "next",
+"status": "past",
+"eventType": "Full Debate:",
+"results": {
+"sideA": {"votes": 33, "color": "#90ED7D"},
+"sideB": {"votes": 40, "color": "#7CB5EC"}
+},
         "date": "30/11/2026",
         "title": "On its current trajectory, artificial intelligence will do more harm than good",
         "motion": "On its current trajectory, artificial intelligence will do more harm than good",
