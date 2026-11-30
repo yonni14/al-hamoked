@@ -1017,11 +1017,11 @@
     },
     {
         "id": "gender_segregation_academia",
-        "status": "future",
+"status": "next", "locationName": "מוזיאון הכנסת, קינג ג׳ורג׳ 24, ירושלים", "locationLink": "https://maps.google.com/?q=%D7%94%D7%9E%D7%9C%D7%9A+%D7%92%27%D7%95%D7%A8%D7%92%27+24%2C+%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%99%D7%9D", "registerLink": "https://knesset-museum.smarticket.co.il/event/14253", "timeline": [{"time": "19:30", "title": "התכנסות", "desc": "מוזיאון הכנסת, קינג ג׳ורג׳ 24, ירושלים"}, {"time": "20:00", "title": "אירוע דיבייט", "type": "debate_core"}, {"time": "21:30", "title": "עולים לגג", "desc": "פיצות, בירות ושיח חופשי עם הדוברים"}],
         "title": "הפרדה מגדרית באקדמיה",
         "motion": "על האוניברסיטאות הציבוריות בישראל להתיר לימודים בהפרדה מגדרית לצורך שילוב החרדים במשק ובחברה",
         "speakersStatus": "",
-        "registrationState": "soon",
+"registrationState": "open",
         "date": "22/12/2026",
         "sides": {
             "sideA": {
