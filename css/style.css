@@ -1073,6 +1073,7 @@ html[dir="ltr"] .hero-alignment {
 
 .speaker-placeholder {
     flex: 1;
+    width: 100%;
     min-height: 52px;
     display: flex;
     align-items: center;
