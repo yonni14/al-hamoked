@@ -510,6 +510,10 @@ async function loadEventsData(lang = 'he') {
             if (!sideData) return '';
             let html = `<div class="side"><h4>${sideData.name}</h4>`;
             sideData.speakers.forEach(speaker => {
+                if (speaker.placeholder) {
+                    html += `<div class="speaker"><div class="speaker-placeholder">${speaker.name}</div></div>`;
+                    return;
+                }
                 html += `
                     <div class="speaker">
                         <img src="${speaker.img}" alt="${speaker.name}" class="speaker-img" loading="lazy" decoding="async">
