@@ -130,11 +130,13 @@ function renderTeam(lang) {
             photoHtml = `<div class="team-photo team-photo-initials" aria-hidden="true">${initialsOf(name)}</div>`;
         }
 
-        card.innerHTML = photoHtml +
+        card.innerHTML = `<div class="team-photo-area">` + photoHtml + `</div>` +
+            `<div class="team-body">` +
             `<div class="team-line"><span class="team-name"></span>` +
             (bio ? `<span class="team-sep" aria-hidden="true">|</span><span class="team-bio"></span>` : '') +
             `</div>` +
-            (role ? `<div class="team-role"></div>` : '');
+            (role ? `<div class="team-role"></div>` : '') +
+            `</div>`;
         card.querySelector('.team-name').textContent = name;
         if (bio) card.querySelector('.team-bio').textContent = bio;
         if (role) card.querySelector('.team-role').textContent = role;
