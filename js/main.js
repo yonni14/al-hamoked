@@ -68,6 +68,7 @@ const staticTranslations = {
         launch_motion_label: "הנושא המרכזי",
         modal_motion: "נושא הדיון",
         modal_votes: "קולות",
+        modal_abstained: "נמנעים",
         modal_full_debate: "הדיבייט המלא",
         modal_gallery: "מהאירוע",
         launch_details_hint: "+ לחצו לפרטים על נושא הדיון",
@@ -155,6 +156,7 @@ const staticTranslations = {
         launch_motion_label: "Main Topic",
         modal_motion: "Motion",
         modal_votes: "Votes",
+        modal_abstained: "Abstained",
         modal_full_debate: "Full Debate",
         modal_gallery: "From the event",
         launch_details_hint: "+ Click for motion details",
@@ -243,6 +245,7 @@ const staticTranslations = {
         launch_motion_label: "الموضوع الرئيسي",
         modal_motion: "موضوع النقاش",
         modal_votes: "أصوات",
+        modal_abstained: "امتنعوا",
         modal_full_debate: "النقاش الكامل",
         modal_gallery: "من الحدث",
         launch_details_hint: "+ اضغط لمعرفة تفاصيل النقاش",
@@ -427,10 +430,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 function buildVoteChart(results, sides, isRTL) {
     const a = results?.sideA?.votes;
     const b = results?.sideB?.votes;
-    if (![a, b].every(n => Number.isSafeInteger(n) && n >= 0) || a + b > 2000) {
+    const ab = results?.abstain;
+    const hasAbstain = Number.isSafeInteger(ab) && ab > 0;
+    if (![a, b].every(n => Number.isSafeInteger(n) && n >= 0) || a + b + (hasAbstain ? ab : 0) > 2000) {
         return null; // Missing/invalid counts retain the legacy SVG path.
     }
-    const total = a + b;
+    const total = a + b + (hasAbstain ? ab : 0);
     const ns = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('width', '360');
@@ -476,9 +481,23 @@ function buildVoteChart(results, sides, isRTL) {
         svg.appendChild(group);
         return group;
     });
+    if (hasAbstain) {
+        const group = document.createElementNS(ns, 'g');
+        group.setAttribute('fill', '#FFFFFF');
+        const title = document.createElementNS(ns, 'title');
+        const lang = document.documentElement.lang;
+        const label = (typeof staticTranslations !== 'undefined' && staticTranslations[lang] && staticTranslations[lang].modal_abstained) || 'Abstained';
+        title.textContent = `${label}: ${ab}`;
+        group.appendChild(title);
+        svg.appendChild(group);
+        groups.push(group);
+    }
     const leftCount = isRTL ? b : a;
+    const midCount = hasAbstain ? ab : 0;
     positions.forEach((position, index) => {
-        const side = index < leftCount ? (isRTL ? 1 : 0) : (isRTL ? 0 : 1);
+        const side = index < leftCount ? (isRTL ? 1 : 0)
+            : index < leftCount + midCount ? 2
+            : (isRTL ? 0 : 1);
         const circle = document.createElementNS(ns, 'circle');
         circle.setAttribute('cx', position.x.toFixed(2));
         circle.setAttribute('cy', position.y.toFixed(2));
@@ -902,8 +921,13 @@ async function loadEventsData(lang = 'he') {
                                 votes.style.color = typeof result?.color === 'string' && CSS.supports('color', result.color)
                                     ? result.color : (label === 'A' ? '#90ED7D' : '#7CB5EC');
                             });
+                            const abVotes = event.results?.abstain;
+                            const hasAb = Number.isSafeInteger(abVotes) && abVotes > 0;
+                            dashboard.classList.toggle('has-abstain', hasAb);
+                            dashboard.querySelectorAll('.res-abstain-num').forEach(el => { el.textContent = hasAb ? abVotes : ''; });
                         } else if (dashboard) {
                             dashboard.classList.remove('has-results');
+                            dashboard.classList.remove('has-abstain');
                             dashboard.style.display = 'none';
                             document.getElementById('resChartImg').removeAttribute('src');
                         }
