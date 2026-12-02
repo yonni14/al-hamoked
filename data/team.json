@@ -58,25 +58,6 @@
       }
     },
     {
-      "id": "tomer",
-      "photo": null,
-      "name": {
-        "he": "תומר קדרון",
-        "en": "Tomer Kadron",
-        "ar": "تومر كدرون"
-      },
-      "role": {
-        "he": "צוות תוכן",
-        "en": "Content team",
-        "ar": "عضو فريق المحتوى"
-      },
-      "bio": {
-        "he": "סטודנט לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
-        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
-        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
-      }
-    },
-    {
       "id": "avi",
       "photo": null,
       "name": {
@@ -93,25 +74,6 @@
         "he": "סטודנט לפיזיקה ופילוסופיה, האוניברסיטה העברית בירושלים",
         "en": "Physics and Philosophy student, The Hebrew University of Jerusalem",
         "ar": "طالب في الفيزياء والفلسفة، الجامعة العبرية في القدس"
-      }
-    },
-    {
-      "id": "elad",
-      "photo": null,
-      "name": {
-        "he": "אלעד מרגלית",
-        "en": "Elad Margalit",
-        "ar": "إلعاد مرغليت"
-      },
-      "role": {
-        "he": "צוות לוגיסטיקה",
-        "en": "Logistics team",
-        "ar": "عضو فريق اللوجستيات"
-      },
-      "bio": {
-        "he": "סטודנט לפכ״מ, האוניברסיטה העברית בירושלים",
-        "en": "PPE student, The Hebrew University of Jerusalem",
-        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية، الجامعة العبرية في القدس"
       }
     },
     {
@@ -134,6 +96,25 @@
       }
     },
     {
+      "id": "tomer",
+      "photo": null,
+      "name": {
+        "he": "תומר קדרון",
+        "en": "Tomer Kadron",
+        "ar": "تومر كدرون"
+      },
+      "role": {
+        "he": "צוות תוכן",
+        "en": "Content team",
+        "ar": "عضو فريق المحتوى"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
+        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
+      }
+    },
+    {
       "id": "noam",
       "photo": null,
       "name": {
@@ -150,6 +131,25 @@
         "he": "סטודנטית למדעי הרוח, המרכז האקדמאי שלם",
         "en": "Humanities student, Shalem College",
         "ar": "طالبة في العلوم الإنسانية، المركز الأكاديمي شاليم"
+      }
+    },
+    {
+      "id": "elad",
+      "photo": null,
+      "name": {
+        "he": "אלעד מרגלית",
+        "en": "Elad Margalit",
+        "ar": "إلعاد مرغليت"
+      },
+      "role": {
+        "he": "צוות לוגיסטיקה",
+        "en": "Logistics team",
+        "ar": "عضو فريق اللوجستيات"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ, האוניברסיטה העברית בירושלים",
+        "en": "PPE student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية، الجامعة العبرية في القدس"
       }
     }
   ]
