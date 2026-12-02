@@ -425,8 +425,8 @@ html[dir="ltr"] .hero-alignment {
 /* ========================================= */
 #vision {
     min-height: auto;
-    padding: 90px 20px 20px 20px;
-    /* צומצם מ-90px בתחתית ל-20px בלבד */
+    /* הרווח מתחת לחזון עד קפסולת הגלריה שווה לרווח שמעל (90px) = 80px כאן + 10px ב-#archive */
+    padding: 90px 20px 80px 20px;
 }
 
 .vision-block {
@@ -1781,6 +1781,11 @@ footer {
 
     .partners-banner img:not(.brand-logo):not(.musiom-logo):not(.resize-logo) {
         height: 50px !important;
+    }
+
+    #vision {
+        /* מובייל: הרווח העליון = 90 + 6 + 30 = 126px; כאן 116 + 10 ב-#archive */
+        padding-bottom: 116px;
     }
 
     .vision-block {
