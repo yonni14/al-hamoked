@@ -101,7 +101,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 </style></head><body>
 <header class="top"><div class="top-in"><img src="assets/logos/white-logo.svg" alt="על המוקד"><h1>ניהול האתר</h1><span class="sp"></span><button class="b" id="out" type="button" hidden>יציאה</button></div></header>
 <main>
-<section id="loginWrap" class="lg"><h2 id="lgT">כניסה לניהול</h2><p id="lgP">הכניסה עם החשבון האישי שלך.</p>
+<section id="loginWrap" class="lg"><h2 id="lgT">כניסה לניהול</h2>
 <form id="login" class="f"><input id="em" type="email" placeholder="אימייל" required dir="ltr" autocomplete="username"><input id="pw" type="password" placeholder="סיסמה" required autocomplete="current-password"><button class="b t">כניסה</button></form>
 <form id="signup" class="f" hidden><input id="sem" type="email" placeholder="אימייל" required dir="ltr" autocomplete="email"><input id="spw" type="password" placeholder="סיסמה (לפחות 8 תווים)" required minlength="8" autocomplete="new-password"><button class="b t">הרשמה</button></form>
 <form id="forgot" class="f" hidden><input id="fem" type="email" placeholder="האימייל שנרשמת איתו" required dir="ltr" autocomplete="email"><button class="b t">שליחת קישור לאיפוס סיסמה</button></form>
@@ -111,9 +111,8 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 <section id="app" hidden>
 <nav class="secnav" id="secnav" hidden></nav>
 <div id="pendingView" class="note" hidden><h2 id="pT"></h2><p id="pP"></p></div>
-<div id="usersView" hidden><p class="lead">מאשרים משתמשים חדשים.</p><p id="umsg" role="status" class="lead"></p><div id="ulist"></div></div>
+<div id="usersView" hidden><p id="umsg" role="status" class="lead"></p><div id="ulist"></div></div>
 <div id="photosView" hidden>
-<p class="lead">גוררים תמונה למקום החדש, או לוחצים עליה ומזיזים בכפתורים. תמונה שמוסרת רק מוסתרת באתר, הקובץ עצמו לא נמחק. בסוף לוחצים על שמירה.</p>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="bar" id="bar">
 <div class="grp"><button class="b" id="prev" type="button" aria-label="הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" transform="scale(-1 1) translate(-24 0)"/></svg><span class="lbl">קודם</span></button><button class="b" id="next" type="button" aria-label="הבאה"><span class="lbl">הבא</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><button class="b" id="first" type="button">לראשונה</button></div>
@@ -127,7 +126,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 <div class="status" id="status"><span class="dot"></span><span id="stxt">אין שינויים</span></div>
 <div id="undo"></div>
 <div class="grid" id="grid"></div>
-<div class="rm" id="rm" hidden><h3 id="rmh"></h3><p class="hint">התמונות האלה לא מופיעות באתר. אפשר להחזיר אותן בכל רגע.</p><div class="grid" id="rgrid"></div></div>
+<div class="rm" id="rm" hidden><h3 id="rmh"></h3><div class="grid" id="rgrid"></div></div>
 </div></section></main>
 <script src="js/tickets-config.js"></script>
 <script>
@@ -142,27 +141,27 @@ function rpc(n,b){return api('/rest/v1/rpc/'+n,{method:'POST',body:b||{}})}
 function authPost(path,body,method,tk){return fetch(B+path,{method:method||'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+(tk||C.anonKey),'Content-Type':'application/json'},body:JSON.stringify(body)})}
 function showAuth(w){['login','signup','forgot','newpw'].forEach(function(f){$(f).hidden=f!==w});
  var T={login:['כניסה לניהול','הכניסה עם החשבון האישי שלך.'],signup:['הרשמה','נרשמים עם אימייל וסיסמה. אחרי אישור האימייל, מנהל האתר יאשר את הגישה.'],forgot:['איפוס סיסמה','נשלח קישור לאיפוס אל האימייל שנרשמת איתו.'],newpw:['סיסמה חדשה','בוחרים סיסמה חדשה לחשבון.']}[w];
- $('lgT').textContent=T[0];$('lgP').textContent=T[1];msg('');
+ $('lgT').textContent=T[0];msg('');
  var l=$('lnks');l.hidden=w==='newpw';l.innerHTML='';
  if(w==='login'){l.innerHTML='<button type="button" class="lnk" data-go="forgot">שכחתי סיסמה</button><button type="button" class="lnk" data-go="signup">הרשמה לחשבון חדש</button>'}
  else if(w!=='newpw'){l.innerHTML='<button type="button" class="lnk" data-go="login">חזרה לכניסה</button>'}}
 $('lnks').addEventListener('click',function(e){var g=e.target.getAttribute&&e.target.getAttribute('data-go');if(g)showAuth(g)});
 $('signup').addEventListener('submit',function(e){e.preventDefault();msg('שולח...');
  authPost('/auth/v1/signup?redirect_to='+encodeURIComponent(REDIR),{email:$('sem').value.trim(),password:$('spw').value}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){
-  if(x[0]){$('spw').value='';msg('נשלח מייל אישור. לוחצים על הקישור בו, ואז מחכים לאישור המנהל.')}else{msg(/weak|short|least/i.test(x[1].msg||x[1].message||'')?'הסיסמה חלשה מדי':'ההרשמה נכשלה. בדקו את האימייל ונסו שוב')}}).catch(function(){msg('ההרשמה נכשלה')})});
+  if(x[0]){$('spw').value='';msg('נשלח מייל אישור')}else{msg(/weak|short|least/i.test(x[1].msg||x[1].message||'')?'הסיסמה חלשה מדי':'ההרשמה נכשלה. בדקו את האימייל ונסו שוב')}}).catch(function(){msg('ההרשמה נכשלה')})});
 $('forgot').addEventListener('submit',function(e){e.preventDefault();msg('שולח...');
- authPost('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{email:$('fem').value.trim()}).then(function(r){msg(r.ok?'אם הכתובת רשומה, נשלח אליה קישור לאיפוס סיסמה.':'השליחה נכשלה, נסו שוב בעוד כמה דקות')}).catch(function(){msg('השליחה נכשלה')})});
+ authPost('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{email:$('fem').value.trim()}).then(function(r){msg(r.ok?'נשלח קישור לאיפוס סיסמה':'השליחה נכשלה, נסו שוב בעוד כמה דקות')}).catch(function(){msg('השליחה נכשלה')})});
 $('newpw').addEventListener('submit',function(e){e.preventDefault();msg('שומר...');
- authPost('/auth/v1/user',{password:$('npw').value},'PUT',token).then(function(r){if(!r.ok)throw 0;$('npw').value='';return enter()}).catch(function(){msg('השמירה נכשלה. ייתכן שהקישור פג, אפשר לבקש קישור חדש')})});
-function note(t,p){['photosView','usersView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p}
+ authPost('/auth/v1/user',{password:$('npw').value},'PUT',token).then(function(r){if(!r.ok)throw 0;$('npw').value='';return enter()}).catch(function(){msg('השמירה נכשלה')})});
+function note(t,p){['photosView','usersView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p||'';$('pP').hidden=!p}
 function enter(){msg('בודק הרשאות...');
  return rpc('alhamoked_my_access').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ac){
   $('loginWrap').hidden=true;$('app').hidden=false;$('out').hidden=false;msg('');
-  if(ac.status==='pending')return note('ממתין לאישור','החשבון נוצר. אחרי שמנהל האתר יאשר אותך ויקבע לאילו אזורים תיכנס, יהיה אפשר להיכנס כאן.');
-  if(ac.status==='blocked')return note('אין גישה','לחשבון הזה אין גישה לניהול האתר.');
+  if(ac.status==='pending')return note('ממתין לאישור');
+  if(ac.status==='blocked')return note('אין גישה');
   var secs=SECTIONS.filter(function(s){return ac.is_super||ac.sections.indexOf(s.id)>=0});
   if(ac.is_super)secs.push({id:'users',label:'משתמשים והרשאות'});
-  if(!secs.length)return note('אין עדיין הרשאות','החשבון מאושר, אבל עדיין לא הוגדרו לו אזורים. אפשר לפנות למנהל האתר.');
+  if(!secs.length)return note('אין עדיין הרשאות');
   var nav=$('secnav');nav.innerHTML='';
   secs.forEach(function(s){var b=document.createElement('button');b.type='button';b.textContent=s.label;b.setAttribute('data-s',s.id);b.onclick=function(){openSection(s.id)};nav.appendChild(b)});
   nav.hidden=secs.length<2;$('pendingView').hidden=true;openSection(secs[0].id)}).catch(function(){$('loginWrap').hidden=false;$('app').hidden=true;msg('הכניסה נכשלה')})}
@@ -191,7 +190,7 @@ function renderUsers(L){var box=$('ulist');box.innerHTML='';
   box.appendChild(c)});
  if(!L.length)box.textContent='אין משתמשים'}
 (function(){var h=location.hash.replace(/^#/,'');if(!h)return;var p=new URLSearchParams(h);
- if(p.get('error_description')){history.replaceState(null,'',location.pathname);msg('הקישור לא תקין או שפג תוקפו. אפשר לבקש קישור חדש.');showAuth('forgot');msg('הקישור לא תקין או שפג תוקפו. אפשר לבקש קישור חדש.');return}
+ if(p.get('error_description')){history.replaceState(null,'',location.pathname);msg('הקישור לא תקין או שפג תוקפו');showAuth('forgot');msg('הקישור לא תקין או שפג תוקפו');return}
  if(p.get('access_token')){token=p.get('access_token');var ty=p.get('type');history.replaceState(null,'',location.pathname);
   if(ty==='recovery'){showAuth('newpw')}else{enter()}}})();
 function key(s){return String(s||'').split('?')[0].split('/').pop()}
@@ -250,13 +249,13 @@ $('prev').onclick=function(){move(sel,sel-1)};$('next').onclick=function(){move(
 $('rem').onclick=function(){lastMsg='';var d=draft[cur],id=d.order[sel];d.order.splice(sel,1);d.removed.unshift(id);sel=null;undoId=id;msg('');render()};
 $('cancel').onclick=function(){draft[cur]=clone(saved[cur]);sel=null;undoId=null;msg('בוטלו השינויים');render()};
 $('save').onclick=function(){var k=cur,d=clone(draft[k]);$('save').disabled=true;msg('שומר...');
- api('/rest/v1/rpc/alhamoked_gallery_save',{method:'POST',body:{p_scope:k,p_order:d.order,p_removed:d.removed,p_added:addedOf(k)}}).then(function(r){if(!r.ok)throw 0;saved[k]=d;undoId=null;msg('נשמר. האתר מתעדכן מיד (ייתכן שצריך לרענן).');render()}).catch(function(){msg('השמירה נכשלה, לא נשמר דבר');render()})};
+ api('/rest/v1/rpc/alhamoked_gallery_save',{method:'POST',body:{p_scope:k,p_order:d.order,p_removed:d.removed,p_added:addedOf(k)}}).then(function(r){if(!r.ok)throw 0;saved[k]=d;undoId=null;msg('נשמר');render()}).catch(function(){msg('השמירה נכשלה, לא נשמר דבר');render()})};
 function addedOf(k){return scopes.filter(function(s){return s.k===k})[0].photos.filter(function(p){return p.added}).map(function(p){return{id:p.id,src:p.src,full:p.src}})}
 function toBlob(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1800,w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/webp',0.82)};im.onerror=function(){rej()};im.src=u})}
 function rid(){var a=new Uint8Array(6);crypto.getRandomValues(a);return [].map.call(a,function(x){return x.toString(16).padStart(2,'0')}).join('')}
 $('addb').onclick=function(){$('file').click()};
 $('file').onchange=function(){var fs=[].slice.call($('file').files);$('file').value='';if(!fs.length)return;var k=cur,n=0,ok=0,lastErr='';
- (function next(){if(n>=fs.length){msg('הועלו '+ok+' מתוך '+fs.length+(ok?'. הן בסוף הרשימה, לחצו "שמירת סדר" כדי לפרסם.':'. ההעלאה נכשלה '+lastErr));render();return}
+ (function next(){if(n>=fs.length){msg('הועלו '+ok+' מתוך '+fs.length+(ok?'':'. ההעלאה נכשלה '+lastErr));render();return}
   msg('מעלה '+(n+1)+' מתוך '+fs.length+'...');var f=fs[n++];
   toBlob(f).then(function(b){var name='main-'+Date.now()+'-'+rid()+'.webp',path=(k==='main'?'main/':'events/')+name;
    return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok){return r.text().then(function(t){lastErr=r.status+' '+t.slice(0,100);throw 0})}
