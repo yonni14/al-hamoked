@@ -2740,6 +2740,38 @@ html[dir] .archive-section-outer .event-card-img .event-date {
     }
 }
 
+/* Abstained voters: a small figure - one line under the chart on desktop, between the sides on mobile. */
+#resAbstainD,
+#resAbstainM {
+    display: none;
+}
+
+#modalResultsDashboard.has-abstain #resAbstainD {
+    display: block;
+    margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+    #modalResultsDashboard.has-abstain {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    #modalResultsDashboard.has-abstain > div:nth-child(3) {
+        grid-column: 3;
+    }
+
+    #modalResultsDashboard.has-abstain #resAbstainD {
+        display: none;
+    }
+
+    #modalResultsDashboard.has-abstain #resAbstainM {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+    }
+}
+
 /* Vote labels follow the outside edges in both text directions. */
 #modalResultsDashboard > div:nth-child(1) {
     text-align: start !important;
