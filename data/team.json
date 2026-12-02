@@ -96,25 +96,6 @@
       }
     },
     {
-      "id": "noga",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
-      "name": {
-        "he": "נגה דרור",
-        "en": "Noga Dror",
-        "ar": "نوغا درور"
-      },
-      "role": {
-        "he": "רכזת סושיאל",
-        "en": "Social Coordinator",
-        "ar": "منسقة السوشيال"
-      },
-      "bio": {
-        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
-        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
-        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
-      }
-    },
-    {
       "id": "tomer",
       "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232574980-b3a8118bc64b.webp",
       "name": {
@@ -131,6 +112,25 @@
         "he": "סטודנט לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
         "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
         "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "noga",
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
+      "name": {
+        "he": "נגה דרור",
+        "en": "Noga Dror",
+        "ar": "نوغا درور"
+      },
+      "role": {
+        "he": "רכזת סושיאל",
+        "en": "Social Coordinator",
+        "ar": "منسقة السوشيال"
+      },
+      "bio": {
+        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
+        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
+        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
       }
     },
     {
