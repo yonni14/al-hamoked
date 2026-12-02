@@ -98,6 +98,64 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 .uc .b{min-height:40px}
 .ok{color:#1d6b3a}
 @media(max-width:700px){.uc{padding:12px}.uc .acts{width:100%}.uc .acts .b{flex:1}}
+.hd{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}.hd h2{margin:0;font-size:20px}.hd .sp{flex:1}
+.grp-t{font-size:13px;font-weight:700;color:var(--mute);margin:22px 0 8px;letter-spacing:.2px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:14px;margin:0 0 12px;align-items:stretch}
+.ev .cv{width:132px;flex:none;border-radius:11px;background:#dfe7e9 center/cover;min-height:96px;position:relative}
+.ev .cv.tba{background:linear-gradient(135deg,var(--surface),var(--deep));display:flex;align-items:center;justify-content:center;color:#9fb6bd;font-size:12px}
+.ev .bd{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ev h3{margin:0;font-size:17px;line-height:1.35}
+.meta{color:var(--mute);font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:#e8eeef}
+.chip.next{background:#fde4e6;color:#a3202b}.chip.future{background:#e3eefb;color:#1d4f8f}.chip.past{background:#e8eeef;color:#41555c}.chip.hid{background:#f1e7d0;color:#7a5a00}
+.chip.open{background:#dff3e6;color:#1d6b3a}.chip.wait{background:#fdf0d5;color:#8a5a00}.chip.closed{background:#fbe0e2;color:#a3202b}
+.ev .acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}.ev .b{min-height:38px;font-size:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;cursor:pointer;font-size:14px;font-weight:500;color:var(--mute);border-inline-start:1px solid var(--line)}.seg button:first-child{border-inline-start:0}
+.seg button.on{background:var(--deep);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 14px}
+.card h3{margin:0 0 12px;font-size:16px}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.row.r3{grid-template-columns:repeat(3,1fr)}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute);font-weight:500}
+.fl input,.fl select,.fl textarea{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fbfcfc;font-size:15px;color:var(--ink);font-family:inherit}
+.fl textarea{min-height:70px;resize:vertical}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{border:1px dashed #c3d0d3;border-radius:12px;padding:12px}
+.side h4{margin:0 0 8px;font-size:14px}
+.spk{display:flex;gap:10px;align-items:center;margin:8px 0}
+.av{width:44px;height:44px;border-radius:50%;background:#dfe7e9;flex:none;display:flex;align-items:center;justify-content:center;color:#7d9097;font-size:11px;border:1px dashed #b3c2c6}
+.spk .fl{flex:1}.addl{background:none;border:0;color:var(--deep);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
+.up{border:2px dashed #c3d0d3;border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-size:14px;background:#fbfcfc}
+.fbar{position:sticky;bottom:0;background:rgba(244,247,246,.95);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 0;display:flex;gap:8px;margin-top:16px}
+.fbar .sp{flex:1}
+.sheet{background:#fff;border-radius:18px;box-shadow:0 18px 60px rgba(12,35,43,.28);padding:22px;max-width:460px;margin:0 auto}
+.sheet h3{margin:0 0 6px;font-size:19px}.sheet p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(12,35,43,.5);display:flex;align-items:center;padding:16px;z-index:60}
+.opt{display:block;border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;cursor:pointer}.opt.on{border-color:var(--deep);background:#f1f6f6;box-shadow:inset 0 0 0 1px var(--deep)}
+.opt b{display:block}.opt span{font-size:13px;color:var(--mute)}
+.note{background:#fff8e6;border:1px solid #f1deaa;border-radius:12px;padding:10px 14px;font-size:14px;color:#6b5200;margin:0 0 12px}
+@media(max-width:700px){main{padding:16px 12px 100px}.ev{flex-direction:column}.ev .cv{width:100%;min-height:130px}.row,.row.r3,.sides{grid-template-columns:1fr}.top h1{font-size:16px}.hd .b{width:100%}.seg{width:100%}.seg button{flex:1;padding:0 4px;font-size:13px}.fbar .sp{display:none}.fbar .b{flex:1}.sheet{padding:18px}}
+.ltabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.lt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font-weight:500;color:var(--mute);cursor:pointer;font-size:15px}
+.lt.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.lt i{font-style:normal;font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:#dff3e6;color:#1d6b3a}.lt i.m{background:#fdf0d5;color:#8a5a00}
+.lt.on i{background:rgba(255,255,255,.2);color:#fff}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;margin:0 0 12px}
+.tr .ref{background:#f1f5f6;border:1px solid #e2e9ea;border-radius:10px;padding:11px 13px;font-size:15px;color:#41555c;min-height:46px}
+.tr .fl{margin:0}.tr .fl input,.tr .fl textarea{width:100%}
+.tr .fl.miss input,.tr .fl.miss textarea{border-color:#e6a23c;background:#fffaf0}
+.rl{font-size:12px;color:var(--mute);font-weight:500;margin:0 0 5px}
+.hint2{display:flex;gap:6px;font-size:12px;color:#8a5a00;margin-top:4px}
+.sech{font-size:13px;font-weight:700;color:var(--deep);margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--line)}.sech:first-of-type{border:0;padding:0;margin-top:0}
+.warn{background:#fff8e6;border:1px solid #f1deaa;border-radius:12px;padding:10px 14px;font-size:14px;color:#6b5200}
+.fbar .why{font-size:13px;color:#8a5a00;align-self:center;flex:1}
+.b.dis{opacity:.45;cursor:not-allowed}
+@media(max-width:700px){.tr{grid-template-columns:1fr;gap:6px}.tr .ref{order:-1}.lt{flex:1;justify-content:center;padding:0 8px;font-size:14px}.fbar{flex-wrap:wrap}.fbar .why{flex:1 1 100%}}
+.tr>*,.fl{min-width:0}.fl input,.fl textarea{min-width:0;width:100%;box-sizing:border-box}body{overflow-x:hidden}
+#pendingView{display:none!important}
+.cvrow{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}.cvimg{height:96px;width:auto;max-width:160px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
+.spimg{height:64px;width:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 </style></head><body>
 <header class="top"><div class="top-in"><img src="assets/logos/white-logo.svg" alt="על המוקד"><h1>ניהול האתר</h1><span class="sp"></span><button class="b" id="out" type="button" hidden>יציאה</button></div></header>
 <main>
@@ -112,6 +170,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 <nav class="secnav" id="secnav" hidden></nav>
 <div id="pendingView" class="note" hidden><h2 id="pT"></h2><p id="pP"></p></div>
 <div id="usersView" hidden><p id="umsg" role="status" class="lead"></p><div id="ulist"></div></div>
+<div id="eventsView" hidden></div>
 <div id="photosView" hidden>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="bar" id="bar">
@@ -135,7 +194,7 @@ var C=window.ALHAMOKED_TICKETS_CONFIG,B=C.supabaseUrl.replace(/\/$/,''),$=functi
 var photosLoaded=false,token=null,scopes=[],cur=null,saved={},draft={},sel=null,drag=null,undoId=null;
 
 /* ---- sections, access, sign-up, reset ---- */
-var SECTIONS=[{id:'photos',label:'ניהול תמונות'}];
+var SECTIONS=[{id:'photos',label:'ניהול תמונות'},{id:'events',label:'אירועים'}];
 var REDIR=location.origin+'/admin-gallery.html';
 function rpc(n,b){return api('/rest/v1/rpc/'+n,{method:'POST',body:b||{}})}
 function authPost(path,body,method,tk){return fetch(B+path,{method:method||'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+(tk||C.anonKey),'Content-Type':'application/json'},body:JSON.stringify(body)})}
@@ -153,7 +212,7 @@ $('forgot').addEventListener('submit',function(e){e.preventDefault();msg('שול
  authPost('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{email:$('fem').value.trim()}).then(function(r){msg(r.ok?'נשלח קישור לאיפוס סיסמה':'השליחה נכשלה, נסו שוב בעוד כמה דקות')}).catch(function(){msg('השליחה נכשלה')})});
 $('newpw').addEventListener('submit',function(e){e.preventDefault();msg('שומר...');
  authPost('/auth/v1/user',{password:$('npw').value},'PUT',token).then(function(r){if(!r.ok)throw 0;$('npw').value='';return enter()}).catch(function(){msg('השמירה נכשלה')})});
-function note(t,p){['photosView','usersView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p||'';$('pP').hidden=!p}
+function note(t,p){['photosView','usersView','eventsView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p||'';$('pP').hidden=!p}
 function enter(){msg('בודק הרשאות...');
  return rpc('alhamoked_my_access').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ac){
   $('loginWrap').hidden=true;$('app').hidden=false;$('out').hidden=false;msg('');
@@ -167,7 +226,7 @@ function enter(){msg('בודק הרשאות...');
   nav.hidden=secs.length<2;$('pendingView').hidden=true;openSection(secs[0].id)}).catch(function(){$('loginWrap').hidden=false;$('app').hidden=true;msg('הכניסה נכשלה')})}
 function openSection(id){
  [].forEach.call($('secnav').children,function(b){b.classList.toggle('on',b.getAttribute('data-s')===id)});
- $('photosView').hidden=id!=='photos'||!photosLoaded;$('usersView').hidden=id!=='users';
+ $('photosView').hidden=id!=='photos'||!photosLoaded;$('usersView').hidden=id!=='users';$('eventsView').hidden=id!=='events';if(id==='events')evLoad();
  if(id==='photos'&&!photosLoaded)load().catch(function(){note('שגיאה','לא הצלחנו לטעון את התמונות. נסו לרענן.')});
  if(id==='users')loadUsers()}
 function umsg(t,ok){$('umsg').textContent=t||'';$('umsg').className='lead'+(ok?' ok':'')}
@@ -209,7 +268,7 @@ function load(){msg('טוען...');
   scopes.forEach(function(s){var row=rows.filter(function(r){return r.scope===s.k})[0],ids=s.photos.map(function(p){return p.id}),rm=[],ord=ids;
    if(row){rm=(row.removed||[]).filter(function(x){return ids.indexOf(x)>=0});var rank={};(row.photo_order||[]).forEach(function(x,i){rank[x]=i});
     var kept=ids.filter(function(x){return rm.indexOf(x)<0});var known=kept.filter(function(x){return rank[x]!==undefined}).sort(function(a,b){return rank[a]-rank[b]});ord=known.concat(kept.filter(function(x){return rank[x]===undefined}))}
-   var ad=row&&Array.isArray(row.added)?row.added:[];ad.forEach(function(x){if(!s.photos.some(function(p){return p.id===x.id}))s.photos.push({id:x.id,src:x.src,added:1})});if(row){var all=s.photos.map(function(p){return p.id});rm=(row.removed||[]).filter(function(x){return all.indexOf(x)>=0});var rank2={};(row.photo_order||[]).forEach(function(x,i){rank2[x]=i});var kept2=all.filter(function(x){return rm.indexOf(x)<0});ord=kept2.filter(function(x){return rank2[x]!==undefined}).sort(function(x,y){return rank2[x]-rank2[y]}).concat(kept2.filter(function(x){return rank2[x]===undefined}))}else{ord=s.photos.map(function(p){return p.id})}
+   var ad=row&&Array.isArray(row.added)?row.added:[];ad.forEach(function(x){if(!s.photos.some(function(p){return p.id===x.id}))s.photos.push({id:x.id,src:x.src,full:x.full,added:1})});if(row){var all=s.photos.map(function(p){return p.id});rm=(row.removed||[]).filter(function(x){return all.indexOf(x)>=0});var rank2={};(row.photo_order||[]).forEach(function(x,i){rank2[x]=i});var kept2=all.filter(function(x){return rm.indexOf(x)<0});ord=kept2.filter(function(x){return rank2[x]!==undefined}).sort(function(x,y){return rank2[x]-rank2[y]}).concat(kept2.filter(function(x){return rank2[x]===undefined}))}else{ord=s.photos.map(function(p){return p.id})}
    saved[s.k]={order:ord,removed:rm};draft[s.k]=clone(saved[s.k])});
   cur=scopes[0].k;photosLoaded=true;msg('');$('photosView').hidden=false;render()})}
 function S(){return scopes.filter(function(s){return s.k===cur})[0]}
@@ -250,8 +309,8 @@ $('rem').onclick=function(){lastMsg='';var d=draft[cur],id=d.order[sel];d.order.
 $('cancel').onclick=function(){draft[cur]=clone(saved[cur]);sel=null;undoId=null;msg('בוטלו השינויים');render()};
 $('save').onclick=function(){var k=cur,d=clone(draft[k]);$('save').disabled=true;msg('שומר...');
  api('/rest/v1/rpc/alhamoked_gallery_save',{method:'POST',body:{p_scope:k,p_order:d.order,p_removed:d.removed,p_added:addedOf(k)}}).then(function(r){if(!r.ok)throw 0;saved[k]=d;undoId=null;msg('נשמר');render()}).catch(function(){msg('השמירה נכשלה, לא נשמר דבר');render()})};
-function addedOf(k){return scopes.filter(function(s){return s.k===k})[0].photos.filter(function(p){return p.added}).map(function(p){return{id:p.id,src:p.src,full:p.src}})}
-function toBlob(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1800,w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/webp',0.82)};im.onerror=function(){rej()};im.src=u})}
+function addedOf(k){return scopes.filter(function(s){return s.k===k})[0].photos.filter(function(p){return p.added}).map(function(p){return{id:p.id,src:p.src,full:p.full||p.src}})}
+function toBlob(file,mx){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=mx||1800,w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/webp',0.82)};im.onerror=function(){rej()};im.src=u})}
 function rid(){var a=new Uint8Array(6);crypto.getRandomValues(a);return [].map.call(a,function(x){return x.toString(16).padStart(2,'0')}).join('')}
 $('addb').onclick=function(){$('file').click()};
 $('file').onchange=function(){var fs=[].slice.call($('file').files);$('file').value='';if(!fs.length)return;var k=cur,n=0,ok=0,lastErr='';
@@ -259,7 +318,90 @@ $('file').onchange=function(){var fs=[].slice.call($('file').files);$('file').va
   msg('מעלה '+(n+1)+' מתוך '+fs.length+'...');var f=fs[n++];
   toBlob(f).then(function(b){var name='main-'+Date.now()+'-'+rid()+'.webp',path=(k==='main'?'main/':'events/')+name;
    return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok){return r.text().then(function(t){lastErr=r.status+' '+t.slice(0,100);throw 0})}
-    var src=B+'/storage/v1/object/public/gallery/'+path,id=name;scopes.filter(function(s){return s.k===k})[0].photos.push({id:id,src:src,added:1});draft[k].order.push(id);ok++})}).catch(function(){}).then(next)})()};
+    var src=B+'/storage/v1/object/public/gallery/'+path,id=name,ext=(/\.([a-z0-9]{2,5})$/i.exec(f.name||'')||[0,'jpg'])[1].toLowerCase(),opath='originals/'+name.replace(/\.webp$/,'')+'.'+ext;
+    return fetch(B+'/storage/v1/object/gallery/'+opath,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':f.type||'image/jpeg','x-upsert':'false'},body:f}).then(function(r2){return r2.ok?B+'/storage/v1/object/public/gallery/'+opath:src},function(){return src}).then(function(full){scopes.filter(function(s){return s.k===k})[0].photos.push({id:id,src:src,full:full,added:1});draft[k].order.push(id);ok++})})}).catch(function(){}).then(next)})()};
+/* ---- events manager ---- */
+var EV=[],ed=null,edNew=false,lng='he',LN={he:'עברית',en:'English',ar:'العربية'};
+var STL={next:'האירוע הקרוב',future:'בקרוב',past:'ארכיון',hidden:'מוסתר'};
+var STD={next:'כרטיס גדול בראש האתר, עם הרשמה',future:'ברשימת "בקרוב", בלי להיות האירוע הראשי',past:'בכרטיסיות אירועי עבר',hidden:'לא מופיע באתר, לא נמחק'};
+var RGL={open:'הרשמה פתוחה',waitlist:'רשימת המתנה',soon:'הרשמה בקרוב',closed:'ההרשמה סגורה'};
+var RGC={open:'open',waitlist:'wait',soon:'wait',closed:'closed'};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function emptyL(n){var o={title:'',type:'',motion:'',place:'',sideA:{name:'',speakers:[]},sideB:{name:'',speakers:[]}};for(var i=0;i<n;i++){o.sideA.speakers.push({name:'',role:''});o.sideB.speakers.push({name:'',role:''})}return o}
+function newEv(){return{id:'ev-'+rid(),status:'hidden',reg:'soon',date:'',time:'20:00',map_link:'',register_link:'',content:{he:emptyL(1),en:emptyL(1),ar:emptyL(1)},extra:{}}}
+function evFields(l,e){var c=e.content[l],f=[['title','שם האירוע',c.title,'t'],['type','סוג',c.type,'t'],['motion','נושא הדיון',c.motion,'a'],['place','שם המקום',c.place,'t']];return f}
+function missing(e,l){var c=e.content[l],n=0;['title','type','motion','place'].forEach(function(k){if(!String(c[k]||'').trim())n++});['sideA','sideB'].forEach(function(sd){if(!String(c[sd].name||'').trim())n++;c[sd].speakers.forEach(function(s){if(!String(s.name||'').trim())n++;if(!String(s.role||'').trim())n++})});return n}
+function title(e){var c=e.content.he||{};return c.title||(e.content.en&&e.content.en.title)||'אירוע ללא שם'}
+function evLoad(){$('eventsView').innerHTML='<p class="lead">טוען...</p>';return rpc('alhamoked_site_events_list').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){EV=L;evList()}).catch(function(){$('eventsView').innerHTML='<p class="lead">הטעינה נכשלה</p>'})}
+function evCard(e){var c=e.content.he||{},ch='<span class="chip '+e.status+'">'+(e.status==='past'?'ארכיון':STL[e.status])+'</span>'+(e.status!=='hidden'&&e.status!=='past'?'<span class="chip '+RGC[e.reg]+'">'+RGL[e.reg]+'</span>':'');
+ var miss=['he','en','ar'].reduce(function(a,l){return a+missing(e,l)},0);if(miss&&e.status==='hidden')ch+='<span class="chip hid">חסרים טקסטים</span>';
+ var cv=e.extra&&e.extra.cover?'<div class="cv" style="background-image:url('+esc(e.extra.cover)+')"></div>':e.extra&&e.extra.coverImage&&e.extra.coverImage!=='inline'&&/^assets\//.test(e.extra.coverImage)?'<div class="cv" style="background-image:url(https://alhamoked.co.il/'+esc(e.extra.coverImage)+')"></div>':'<div class="cv tba">תמונה תתווסף</div>';
+ return '<div class="ev">'+cv+'<div class="bd"><div class="chips">'+ch+'</div><h3>'+esc(title(e))+'</h3><div class="meta">'+esc(e.date||'ללא תאריך')+(e.time&&e.status!=='past'?' · '+esc(e.time):'')+(c.place?' · '+esc(c.place):'')+'</div><div class="acts"><button class="b t" data-a="edit" data-id="'+esc(e.id)+'">עריכה</button><button class="b" data-a="st" data-id="'+esc(e.id)+'">שינוי סטטוס</button>'+(e.status==='next'||e.status==='future'?'<button class="b" data-a="rg" data-id="'+esc(e.id)+'">שינוי מצב הרשמה</button>':'')+'</div></div></div>'}
+function dnum(e){var m=(e.date||'').split('/');return m.length===3?+(m[2]+m[1]+m[0]):0}
+function evList(){var h='<div class="hd"><h2>אירועים</h2><span class="sp"></span><button class="b p" data-a="new">+ אירוע חדש</button></div><p id="emsg" role="status" class="lead"></p>';
+ [['next','האירוע הקרוב'],['future','בקרוב'],['past','ארכיון'],['hidden','מוסתרים']].forEach(function(g){var L=EV.filter(function(e){return e.status===g[0]}).sort(function(a,b){return dnum(b)-dnum(a)});if(!L.length)return;h+='<div class="grp-t">'+g[1]+(g[0]==='past'||g[0]==='hidden'?' ('+L.length+')':'')+'</div>'+L.map(evCard).join('')});
+ if(!EV.length)h+='<div class="empty">אין אירועים</div>';$('eventsView').innerHTML=h}
+function emsg(t,ok){var m=$('emsg');if(m){m.textContent=t||'';m.className='lead'+(ok?' ok':'')}}
+function byId(id){return EV.filter(function(e){return e.id===id})[0]}
+function evSave(arr,done){emsg('שומר...');rpc('alhamoked_site_events_save',{p:arr}).then(function(r){if(!r.ok)throw 0}).then(evLoad).then(function(){emsg('נשמר',true);if(done)done()}).catch(function(){emsg('השמירה נכשלה')})}
+function sheet(h){var o=document.createElement('div');o.className='ov';o.innerHTML='<div class="sheet">'+h+'</div>';document.body.appendChild(o);return o}
+function askOld(cur,then){/* another event is "next": ask what to do with it */
+ var o=sheet('<h3>'+esc(title(cur))+'</h3><p>זה האירוע הקרוב עכשיו. מה הסטטוס שלו אחרי ההחלפה?</p>'+['past','future','hidden'].map(function(s,i){return '<label class="opt'+(s==='future'?' on':'')+'" data-v="'+s+'"><b>'+(s==='past'?'ארכיון':STL[s])+'</b></label>'}).join('')+'<div style="display:flex;gap:8px;margin-top:14px"><button class="b" style="flex:1" data-x="0">ביטול</button><button class="b p" style="flex:1" data-x="1">המשך</button></div>');
+ var v='future';o.onclick=function(e){var t=e.target.closest('[data-v]');if(t){v=t.getAttribute('data-v');[].forEach.call(o.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===t)});return}var x=e.target.closest('[data-x]');if(!x)return;document.body.removeChild(o);if(x.getAttribute('data-x')==='1')then(v)}}
+function applyStatus(e,s,extraFields){var out=[],cur=EV.filter(function(x){return x.status==='next'&&x.id!==e.id})[0];
+ function go(oldS){if(cur&&s==='next'){var c=JSON.parse(JSON.stringify(cur));c.status=oldS;out.push(c)}var n=JSON.parse(JSON.stringify(e));n.status=s;out.push(n);evSave(out,function(){if(ed){ed=null}evList();emsg('נשמר',true)})}
+ if(s==='next'&&cur)askOld(cur,go);else go()}
+function chooseSheet(title_,opts,val,okLabel,cb){var o=sheet('<h3>'+esc(title_)+'</h3>'+opts.map(function(p){return '<label class="opt'+(p[0]===val?' on':'')+'" data-v="'+p[0]+'"><b>'+p[1]+'</b>'+(p[2]?'<span>'+p[2]+'</span>':'')+'</label>'}).join('')+'<div style="display:flex;gap:8px;margin-top:14px"><button class="b" style="flex:1" data-x="0">ביטול</button><button class="b p" style="flex:1" data-x="1">'+okLabel+'</button></div>');
+ o.onclick=function(e){var t=e.target.closest('[data-v]');if(t){val=t.getAttribute('data-v');[].forEach.call(o.querySelectorAll('.opt'),function(x){x.classList.toggle('on',x===t)});return}var x=e.target.closest('[data-x]');if(!x)return;document.body.removeChild(o);if(x.getAttribute('data-x')==='1')cb(val)}}
+function canShow(e){var m=[];['he','en','ar'].forEach(function(l){var n=missing(e,l);if(n)m.push(LN[l]+' ('+n+')')});return m}
+$('eventsView').addEventListener('click',function(ev){var b=ev.target.closest('[data-a]');if(!b)return;var a=b.getAttribute('data-a'),e=byId(b.getAttribute('data-id'));
+ if(a==='new'){ed=newEv();edNew=true;lng='he';evForm()}
+ else if(a==='edit'){ed=JSON.parse(JSON.stringify(e));edNew=false;lng='he';evForm()}
+ else if(a==='st'){chooseSheet('שינוי סטטוס: '+title(e),['next','future','past','hidden'].map(function(s){return[s,s==='past'?'ארכיון':STL[s],STD[s]]}),e.status,'עדכון באתר',function(s){if(s===e.status)return;if(s!=='hidden'){var m=canShow(e);if(m.length){emsg('אי אפשר לפרסם, חסרים טקסטים: '+m.join(', '));return}}applyStatus(e,s)})}
+ else if(a==='rg'){chooseSheet('מצב הרשמה: '+title(e),['open','waitlist','soon','closed'].map(function(s){return[s,RGL[s]]}),e.reg,'עדכון',function(s){var n=JSON.parse(JSON.stringify(e));n.reg=s;evSave([n])})}
+ else if(a==='spkimg'){syncForm();window.__sp={sd:b.getAttribute('data-sd'),i:+b.getAttribute('data-i')};$('f_spk').click()}
+ else if(a==='spkdel'){syncForm();spkArr(b.getAttribute('data-sd'))[+b.getAttribute('data-i')]='-';evForm()}
+ else if(a==='cover'){$('f_cover').click()}
+ else if(a==='cvdel'){syncForm();ed.extra.cover='-';evForm()}
+ else if(a==='cancel'){ed=null;evList()}
+ else if(a==='lang'){syncForm();lng=b.getAttribute('data-l');evForm()}
+ else if(a==='stat'){syncForm();ed.status=b.getAttribute('data-s');evForm()}
+ else if(a==='addspk'){syncForm();spkArr(b.getAttribute('data-sd')).push('');['he','en','ar'].forEach(function(l){ed.content[l][b.getAttribute('data-sd')].speakers.push({name:'',role:''})});evForm()}
+ else if(a==='delspk'){syncForm();var i=+b.getAttribute('data-i');spkArr(b.getAttribute('data-sd')).splice(i,1);['he','en','ar'].forEach(function(l){ed.content[l][b.getAttribute('data-sd')].speakers.splice(i,1)});evForm()}
+ else if(a==='draft'){syncForm();if(!ed.date.trim()&&!title(ed)){emsg('');}var n=JSON.parse(JSON.stringify(ed));n.status='hidden';evSave([n],function(){ed=null;evList();emsg('נשמר כטיוטה',true)})}
+ else if(a==='pub'){syncForm();if(!/^\d{2}\/\d{2}\/\d{4}$/.test(ed.date)){var f=$('f_date');f&&f.focus();return}applyStatus(ed,ed.status)}});
+function syncForm(){var q=function(id){var x=$(id);return x?x.value:null};
+ ['date','time','map_link','register_link'].forEach(function(k){var v=q('f_'+k);if(v!==null)ed[k]=v.trim()});var r=q('f_reg');if(r)ed.reg=r;var yt=q('f_youtube');if(yt!==null){ed.extra=ed.extra||{};ed.extra.youtube=yt.trim()}['A','B'].forEach(function(L){var v=q('f_v'+L);if(v===null)return;ed.extra=ed.extra||{};var R=ed.extra.results=ed.extra.results||{};var S=R['side'+L]=R['side'+L]||{color:L==='A'?'#90ED7D':'#7CB5EC'};if(v.trim()==='')delete S.votes;else S.votes=+v});
+ var c=ed.content[lng];[].forEach.call(document.querySelectorAll('#eventsView [data-f]'),function(i){var p=i.getAttribute('data-f').split('.');var o=c;for(var k=0;k<p.length-1;k++)o=o[isNaN(p[k])?p[k]:+p[k]];o[p[p.length-1]]=i.value})}
+function fld(label,path,val,ref,area){var miss=!String(val||'').trim()&&lng!=='he'||!String(val||'').trim()&&lng==='he';var inp=area?'<textarea data-f="'+path+'">'+esc(val)+'</textarea>':'<input data-f="'+path+'" value="'+esc(val)+'">';
+ var f='<label class="fl'+(miss&&lng!=='he'?' miss':'')+'"><span>'+label+'</span>'+inp+(miss&&lng!=='he'?'<span class="hint2">חסר</span>':'')+'</label>';
+ return lng==='he'?'<div class="tr" style="grid-template-columns:1fr">'+f+'</div>':'<div class="tr"><div><div class="rl">'+label+' (עברית)</div><div class="ref">'+(esc(ref)||'&nbsp;')+'</div></div>'+f+'</div>'}
+function aurl(u){return /^assets\//.test(u)?'https://alhamoked.co.il/'+u:u}
+function vote(e,sd){var r=e.extra&&e.extra.results&&e.extra.results[sd];return r&&r.votes!=null?r.votes:''}
+function spkArr(sd){ed.extra=ed.extra||{};ed.extra.spk=ed.extra.spk||{};return ed.extra.spk[sd]=ed.extra.spk[sd]||[]}
+function spkVal(e,sd,i){var x=e.extra||{},v=(x.spk&&x.spk[sd]||[])[i];if(v==='-')return '';return v||((x.speakerImgs&&x.speakerImgs[sd==='sideA'?0:1])||[])[i]||''}
+function spkImg(e,sd,i){var u=spkVal(e,sd,i),pv=u&&u!=='inline'?aurl(u):'';return '<div class="fl" style="margin-top:10px">תמונה</div><div class="cvrow">'+(pv?'<img class="spimg" src="'+esc(pv)+'" alt="">':'')+'<button type="button" class="b" data-a="spkimg" data-sd="'+sd+'" data-i="'+i+'">'+(u?'החלפת תמונה':'בחירת תמונה')+'</button>'+(u?'<button type="button" class="b d" data-a="spkdel" data-sd="'+sd+'" data-i="'+i+'">הסרה</button>':'')+'</div>'}
+function evForm(){var e=ed,c=e.content[lng],H=e.content.he,h='<div class="hd"><h2>'+(edNew?'אירוע חדש':'עריכת אירוע')+'</h2></div>';
+ h+='<div class="card"><h3>פרטים כלליים (זהים בכל השפות)</h3><div class="row r3"><label class="fl">תאריך<input id="f_date" placeholder="22/12/2026" value="'+esc(e.date)+'"></label><label class="fl">שעה<input id="f_time" value="'+esc(e.time)+'"></label><label class="fl">קישור מפה<input id="f_map_link" dir="ltr" value="'+esc(e.map_link)+'"></label></div>';
+ h+='<div class="row" style="margin-top:12px"><label class="fl">קישור להרשמה<input id="f_register_link" dir="ltr" value="'+esc(e.register_link)+'"></label><label class="fl">מצב הרשמה<select id="f_reg">'+['open','waitlist','soon','closed'].map(function(s){return '<option value="'+s+'"'+(e.reg===s?' selected':'')+'>'+RGL[s]+'</option>'}).join('')+'</select></label></div>';
+ h+='<div class="fl" style="margin-top:12px">איפה זה מופיע באתר</div><div class="seg" style="margin-top:6px">'+['next','future','past','hidden'].map(function(s){return '<button type="button" data-a="stat" data-s="'+s+'" class="'+(e.status===s?'on':'')+'">'+(s==='hidden'?'מוסתר (טיוטה)':s==='past'?'ארכיון':STL[s])+'</button>'}).join('')+'</div>';
+ var x0=e.extra||{},cu=x0.cover==='-'?'':aurl(x0.cover||(x0.coverImage&&x0.coverImage!=='inline'?x0.coverImage:''));var hasCv=x0.cover!=='-'&&!!(x0.cover||x0.coverImage);
+ h+='<div class="fl" style="margin-top:14px">תמונת כיסוי (פוסטר האירוע)</div><div class="cvrow">'+(cu?'<img class="cvimg" src="'+esc(cu)+'" alt="">':'')+'<button type="button" class="b" data-a="cover">'+(hasCv?'החלפת תמונה':'בחירת תמונה')+'</button>'+(hasCv?'<button type="button" class="b d" data-a="cvdel">הסרה</button>':'')+'<input type="file" id="f_cover" accept="image/*" hidden><input type="file" id="f_spk" accept="image/*" hidden></div>'+(e.status==='past'?'<label class="fl" style="margin-top:12px">קישור YouTube<input id="f_youtube" dir="ltr" value="'+esc((e.extra&&(e.extra.youtube||e.extra.youtubeLink))||'')+'"></label><div class="row" style="margin-top:12px"><label class="fl">קולות צד א<input id="f_vA" type="number" min="0" value="'+esc(vote(e,'sideA'))+'"></label><label class="fl">קולות צד ב<input id="f_vB" type="number" min="0" value="'+esc(vote(e,'sideB'))+'"></label></div>':'')+'</div>';
+ h+='<div class="card"><h3>הטקסטים בשלוש שפות</h3><div class="ltabs">'+['he','en','ar'].map(function(l){var n=missing(e,l);return '<button type="button" data-a="lang" data-l="'+l+'" class="lt'+(lng===l?' on':'')+'">'+LN[l]+' <i class="'+(n?'m':'')+'">'+(n?'חסרים '+n:'✓ הושלם')+'</i></button>'}).join('')+'</div>';
+ h+='<div class="sech">פרטי האירוע</div>'+fld('שם האירוע','title',c.title,H.title)+fld('סוג','type',c.type,H.type)+fld('נושא הדיון','motion',c.motion,H.motion,1)+fld('שם המקום','place',c.place,H.place);
+ [['sideA','צד א'],['sideB','צד ב']].forEach(function(sd){var S=c[sd[0]];h+='<div class="sech">'+sd[1]+'</div>'+fld('שם הצד',sd[0]+'.name',S.name,H[sd[0]].name);
+  S.speakers.forEach(function(s,i){var hs=H[sd[0]].speakers[i]||{};h+='<div class="sech" style="border:0;padding:0;margin:10px 0 4px;display:flex;align-items:center;gap:8px">דובר '+(i+1)+'<span class="sp"></span><button type="button" class="addl" data-a="delspk" data-sd="'+sd[0]+'" data-i="'+i+'">הסרה</button></div>'+fld('שם',sd[0]+'.speakers.'+i+'.name',s.name,hs.name)+fld('תפקיד',sd[0]+'.speakers.'+i+'.role',s.role,hs.role)+spkImg(e,sd[0],i)});
+  h+='<button type="button" class="addl" data-a="addspk" data-sd="'+sd[0]+'">+ הוספת דובר</button>'});
+  h+='</div>';
+ var m=canShow(e),pubOk=e.status!=='hidden'&&!m.length&&e.date,why=e.status==='hidden'?'בחרו איפה האירוע יופיע כדי לפרסם':m.length?'חסר לפרסום: '+m.join(', '):'';
+ h+='<div class="fbar"><button type="button" class="b" data-a="cancel">ביטול</button><span class="sp"></span>'+(why?'<span class="why">'+why+'</span>':'')+'<button type="button" class="b" data-a="draft">שמירה כטיוטה</button><button type="button" class="b p'+(pubOk?'':' dis')+'" '+(pubOk?'data-a="pub"':'disabled')+'>'+(edNew?'פרסום באתר':'שמירה ופרסום')+'</button></div><p id="emsg" role="status" class="lead"></p>';
+ $('eventsView').innerHTML=h;window.scrollTo(0,0)}
+$('eventsView').addEventListener('input',function(){if(!ed)return;var y=window.scrollY;syncForm();clearTimeout(window.__rt);window.__rt=setTimeout(function(){var a=document.activeElement,f=a&&a.getAttribute&&a.getAttribute('data-f'),pos=a&&a.selectionStart;/* refresh counters only */[].forEach.call(document.querySelectorAll('#eventsView .tr .fl.miss, #eventsView .tr .fl[data-ok]'),function(l){var i=l.querySelector('[data-f]'),has=!!i.value.trim();l.classList.toggle('miss',!has);var h=l.querySelector('.hint2');if(h)h.hidden=has;if(has)l.setAttribute('data-ok','1')});var m=canShow(ed);[].forEach.call(document.querySelectorAll('#eventsView .lt'),function(t){var l=t.getAttribute('data-l'),n=missing(ed,l),i=t.querySelector('i');i.className=n?'m':'';i.textContent=n?'חסרים '+n:'✓ הושלם'});var pb=document.querySelector('#eventsView .fbar .p'),ok=ed.status!=='hidden'&&!m.length&&ed.date;if(pb){pb.classList.toggle('dis',!ok);if(ok){pb.disabled=false;pb.setAttribute('data-a','pub')}else{pb.disabled=true;pb.removeAttribute('data-a')}}var w=document.querySelector('#eventsView .fbar .why');if(w)w.textContent=ed.status==='hidden'?'בחרו איפה האירוע יופיע כדי לפרסם':m.length?'חסר לפרסום: '+m.join(', '):''},250)});
+
+$('eventsView').addEventListener('change',function(ev){if(ev.target.id!=='f_cover'||!ed)return;var f=ev.target.files[0];if(!f)return;syncForm();var b0=document.querySelector('#eventsView [data-a=cover]');b0.disabled=true;b0.textContent='מעלה...';
+ toBlob(f,1600).then(function(b){var path='covers/'+ed.id+'-'+rid()+'.webp';return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok)throw 0;ed.extra=ed.extra||{};ed.extra.cover=B+'/storage/v1/object/public/gallery/'+path;evForm()})}).catch(function(){b0.disabled=false;b0.textContent='ההעלאה נכשלה'})});
+$('eventsView').addEventListener('change',function(ev){if(ev.target.id!=='f_spk'||!ed||!window.__sp)return;var f=ev.target.files[0];if(!f)return;syncForm();var sp=window.__sp;
+ toBlob(f,900).then(function(b){var path='covers/'+ed.id+'-s-'+rid()+'.webp';return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok)throw 0;var a=spkArr(sp.sd);while(a.length<=sp.i)a.push('');a[sp.i]=B+'/storage/v1/object/public/gallery/'+path;evForm()})}).catch(function(){emsg('ההעלאה נכשלה')})});
 $('out').onclick=function(){token=null;location.reload()};
 })();
 </script></body></html>
