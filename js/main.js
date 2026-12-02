@@ -495,13 +495,137 @@ function buildVoteChart(results, sides, isRTL) {
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
 }
 
+// ==========================================
+// Live events overlay: events managed in the admin (Supabase) are merged over the static JSON.
+// Any failure leaves the static JSON untouched.
+// ==========================================
+const LIVE_EVENTS_URL = 'https://fhwrnscmpojwjnigzjch.supabase.co/rest/v1/rpc/alhamoked_site_events_public';
+const LIVE_EVENTS_KEY = 'sb_publishable_jRww9AQNE0T0J334o_ztMg_JUnaFNes';
+let liveEventsPromise = null;
+const LIVE_AVATAR = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%23dfe7e9'/%3E%3Ccircle%20cx='50'%20cy='38'%20r='18'%20fill='%239fb2b8'/%3E%3Cellipse%20cx='50'%20cy='92'%20rx='32'%20ry='28'%20fill='%239fb2b8'/%3E%3C/svg%3E";
+
+function fetchLiveEvents() {
+    if (!liveEventsPromise) {
+        liveEventsPromise = (async () => {
+            const ctl = new AbortController();
+            const timer = setTimeout(() => ctl.abort(), 4000);
+            try {
+                const res = await fetch(LIVE_EVENTS_URL, {
+                    method: 'POST',
+                    headers: { apikey: LIVE_EVENTS_KEY, Authorization: 'Bearer ' + LIVE_EVENTS_KEY, 'Content-Type': 'application/json' },
+                    body: '{}',
+                    signal: ctl.signal
+                });
+                if (!res.ok) return null;
+                const rows = await res.json();
+                return Array.isArray(rows) ? rows : null;
+            } catch (e) {
+                return null;
+            } finally {
+                clearTimeout(timer);
+            }
+        })();
+    }
+    return liveEventsPromise;
+}
+
+function liveYoutubeEmbed(v) {
+    v = String(v || '').trim();
+    if (!v) return '';
+    const m = v.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+    return m ? 'https://www.youtube.com/embed/' + m[1] : v;
+}
+
+function liveDefaultTimeline(time, place, lang) {
+    const t = /^\d{1,2}:\d{2}$/.test(time || '') ? time : '20:00';
+    const [h, mi] = t.split(':').map(Number);
+    const total = (h * 60 + mi - 30 + 1440) % 1440;
+    const arrive = String(Math.floor(total / 60)).padStart(2, '0') + ':' + String(total % 60).padStart(2, '0');
+    const L = {
+        he: ['התכנסות', 'אירוע דיבייט'],
+        en: ['Arrival', 'Debate'],
+        ar: ['التجمع', 'مناظرة']
+    }[lang] || ['התכנסות', 'אירוע דיבייט'];
+    return [
+        { time: arrive, title: L[0], desc: place || '' },
+        { time: t, title: L[1], type: 'debate_core' }
+    ];
+}
+
+function liveRowToEvent(row, lang, base) {
+    const c = (row.content && row.content[lang]) || {};
+    const x = row.extra || {};
+    const real = v => (v && v !== 'inline') ? v : '';
+    const ev = Object.assign({}, base || {});
+    ev.id = row.id;
+    ev.status = row.status;
+    if (row.date) ev.date = row.date;
+    if (c.title) ev.title = c.title;
+    if (c.type) ev.eventType = /:\s*$/.test(c.type) ? c.type : c.type + ':';
+    if (c.motion) ev.motion = c.motion;
+    if (c.place) ev.locationName = c.place;
+    if (row.map_link) ev.locationLink = row.map_link;
+    if (row.register_link) ev.registerLink = row.register_link;
+    if (row.reg) ev.registrationState = row.reg;
+    if (x.cover === '-') ev.coverImage = '';
+    else { const cover = real(x.cover) || real(x.coverImage); if (cover) ev.coverImage = cover; }
+    const yt = liveYoutubeEmbed(x.youtube) || x.youtubeLink;
+    if (yt) ev.youtubeLink = yt;
+    if (x.results) ev.results = Object.assign({}, ev.results || {}, x.results);
+    const tl = x.timeline && x.timeline[lang];
+    if (Array.isArray(tl) && tl.length) ev.timeline = tl;
+    else if (!ev.timeline && row.status === 'next') ev.timeline = liveDefaultTimeline(row.time, ev.locationName, lang);
+    if (typeof ev.speakersStatus !== 'string') ev.speakersStatus = '';
+    const sides = {};
+    ['sideA', 'sideB'].forEach((sd, si) => {
+        const cs = c[sd];
+        const bs = (base && base.sides && base.sides[sd]) || {};
+        if (!cs) { if (bs.name !== undefined) sides[sd] = bs; return; }
+        const speakers = (cs.speakers || []).map((sp, i) => {
+            const bsp = (bs.speakers || [])[i] || {};
+            const sv = x.spk && x.spk[sd] && x.spk[sd][i];
+            const img = sv === '-' ? LIVE_AVATAR : (real(sv) || real(x.speakerImgs && x.speakerImgs[si] && x.speakerImgs[si][i]) || real(bsp.img) || LIVE_AVATAR);
+            return Object.assign({}, bsp, { name: sp.name || bsp.name || '', role: sp.role || bsp.role || '', img });
+        });
+        sides[sd] = Object.assign({}, bs, { name: cs.name || bs.name || '', speakers });
+    });
+    if (sides.sideA || sides.sideB) ev.sides = sides;
+    return ev;
+}
+
+async function mergeLiveEvents(baseEvents, lang) {
+    try {
+        const rows = await fetchLiveEvents();
+        if (!rows) return baseEvents;
+        const byId = {};
+        baseEvents.forEach(e => { byId[e.id] = e; });
+        const out = [];
+        const used = {};
+        baseEvents.forEach(e => {
+            const row = rows.find(r => r.id === e.id);
+            if (!row) { out.push(e); return; }
+            used[row.id] = 1;
+            if (row.status === 'hidden') return;
+            out.push(liveRowToEvent(row, lang, e));
+        });
+        rows.forEach(row => {
+            if (used[row.id] || row.status === 'hidden') return;
+            out.push(liveRowToEvent(row, lang, null));
+        });
+        return out;
+    } catch (e) {
+        return baseEvents;
+    }
+}
+
 async function loadEventsData(lang = 'he') {
     const requestVersion = ++eventsRequestVersion;
     try {
         const response = await fetch(`data/events_${lang}.json`);
         if (!response.ok) throw new Error(`שגיאה בטעינת קובץ events_${lang}.json`);
 
-        const debatesData = await response.json();
+        const staticEventsData = await response.json();
+        const debatesData = await mergeLiveEvents(staticEventsData, lang);
         // Ignore responses for an earlier language after a rapid switch.
         if (requestVersion !== eventsRequestVersion) return;
 
@@ -603,7 +727,7 @@ async function loadEventsData(lang = 'he') {
                     if (!sideData) return '';
                     const speakersHTML = (sideData.speakers || []).map(sp => `
                         <div class="speaker">
-                            <img src="${sp.img || 'assets/archive/avatar-placeholder.webp'}" alt="${sp.name || ''}" class="speaker-img" loading="lazy" decoding="async">
+                            <img src="${sp.img || LIVE_AVATAR}" alt="${sp.name || ''}" class="speaker-img" loading="lazy" decoding="async">
                             <div class="speaker-info">
                                 <p>${sp.name || ''}</p>
                                 <span>${sp.role || ''}</span>
