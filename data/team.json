@@ -97,11 +97,11 @@
     },
     {
       "id": "noga",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
       "name": {
-        "he": "נגה רון",
-        "en": "Noga Ron",
-        "ar": "نوغا رون"
+        "he": "נגה דרור",
+        "en": "Noga Dror",
+        "ar": "نوغا درور"
       },
       "role": {
         "he": "רכזת סושיאל",
