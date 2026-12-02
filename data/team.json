@@ -96,6 +96,148 @@
       }
     },
     {
+      "id": "noga",
+      "photo": null,
+      "name": {
+        "he": "נוגה רון",
+        "en": "Noga Ron",
+        "ar": "نوغا رون"
+      },
+      "role": {
+        "he": "צוות סושיאל",
+        "en": "Social team",
+        "ar": "عضو فريق السوشيال"
+      },
+      "bio": {
+        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
+        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
+        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "tomer",
+      "photo": null,
+      "name": {
+        "he": "תומר קדרון",
+        "en": "Tomer Kadron",
+        "ar": "تومر كدرون"
+      },
+  "members": [
+    {
+      "id": "adam",
+      "photo": null,
+      "name": {
+        "he": "אדם פרימן",
+        "en": "Adam Freeman",
+        "ar": "آدم فريمان"
+      },
+      "role": {
+        "he": "יו״ר",
+        "en": "Chair",
+        "ar": "رئيس"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ, האוניברסיטה העברית בירושלים",
+        "en": "PPE student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "yonni",
+      "photo": null,
+      "name": {
+        "he": "יהונתן נהוראי",
+        "en": "Yehonatan Nehorai",
+        "ar": "يهوناتان نهوراي"
+      },
+      "role": {
+        "he": "סגן יו״ר",
+        "en": "Vice Chair",
+        "ar": "نائب الرئيس"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ, האוניברסיטה העברית בירושלים",
+        "en": "PPE student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "evyatar",
+      "photo": null,
+      "name": {
+        "he": "אביתר מנדלוביץ׳",
+        "en": "Evyatar Mendelovici",
+        "ar": "أفيتار منديلوفيتش"
+      },
+      "role": {
+        "he": "ראש צוות תוכן",
+        "en": "Head of Content",
+        "ar": "رئيس فريق المحتوى"
+      },
+      "bio": {
+        "he": "סטודנט למתמטיקה ופילוסופיה, האוניברסיטה העברית בירושלים",
+        "en": "Mathematics and Philosophy student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الرياضيات والفلسفة، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "avi",
+      "photo": null,
+      "name": {
+        "he": "אבי רוזנר",
+        "en": "Avi Rosner",
+        "ar": "آفي روزنر"
+      },
+      "role": {
+        "he": "ראש צוות לוגיסטיקה",
+        "en": "Head of Logistics",
+        "ar": "رئيس فريق اللوجستيات"
+      },
+      "bio": {
+        "he": "סטודנט לפיזיקה ופילוסופיה, האוניברסיטה העברית בירושלים",
+        "en": "Physics and Philosophy student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفيزياء والفلسفة، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "ron",
+      "photo": null,
+      "name": {
+        "he": "רון עדן",
+        "en": "Ron Eden",
+        "ar": "رون عدن"
+      },
+      "role": {
+        "he": "ראש צוות מדיה",
+        "en": "Head of Media",
+        "ar": "رئيس فريق الميديا"
+      },
+      "bio": {
+        "he": "סטודנט לפילוסופיה ומזרח תיכון, האוניברסיטה העברית בירושלים",
+        "en": "Philosophy and Middle Eastern Studies student, The Hebrew University of Jerusalem",
+        "ar": "طالب في الفلسفة ودراسات الشرق الأوسط، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "noga",
+      "photo": null,
+      "name": {
+        "he": "נוגה רון",
+        "en": "Noga Ron",
+        "ar": "نوغا رون"
+      },
+      "role": {
+        "he": "אחראית סושיאל",
+        "en": "Head of Social",
+        "ar": "مسؤولة السوشيال"
+      },
+      "bio": {
+        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
+        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
+        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
+      }
+    },
+    {
       "id": "tomer",
       "photo": null,
       "name": {
@@ -153,4 +295,4 @@
       }
     }
   ]
-}
+    }
