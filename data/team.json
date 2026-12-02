@@ -1,0 +1,148 @@
+{
+  "members": [
+    {
+      "id": "adam",
+      "photo": null,
+      "name": {
+        "he": "אדם פרימן",
+        "en": "Adam Freeman",
+        "ar": "آدم فريمان"
+      },
+      "role": {
+        "he": "יו״ר על המוקד",
+        "en": "Chair of The Spotlight",
+        "ar": "رئيس 'في البؤرة'"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ",
+        "en": "PPE student",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية"
+      }
+    },
+    {
+      "id": "evyatar",
+      "photo": null,
+      "name": {
+        "he": "אביתר מנדלוביץ׳",
+        "en": "Evyatar Mendelovici",
+        "ar": "أفيتار منديلوفيتش"
+      },
+      "role": {
+        "he": "ראש צוות תוכן",
+        "en": "Head of Content",
+        "ar": "رئيس فريق المحتوى"
+      },
+      "bio": {
+        "he": "סטודנט למתמטיקה ופילוסופיה",
+        "en": "Mathematics and Philosophy student",
+        "ar": "طالب في الرياضيات والفلسفة"
+      }
+    },
+    {
+      "id": "tomer",
+      "photo": null,
+      "name": {
+        "he": "תומר קדרון",
+        "en": "Tomer Kadron",
+        "ar": "تومر كدرون"
+      },
+      "role": {
+        "he": "צוות תוכן",
+        "en": "Content team",
+        "ar": "عضو فريق المحتوى"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ",
+        "en": "PPE student",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية"
+      }
+    },
+    {
+      "id": "avi",
+      "photo": null,
+      "name": {
+        "he": "אבי רוזנר",
+        "en": "Avi Rosner",
+        "ar": "آفي روزنر"
+      },
+      "role": {
+        "he": "ראש צוות לוגיסטיקה",
+        "en": "Head of Logistics",
+        "ar": "رئيس فريق اللوجستيات"
+      },
+      "bio": {
+        "he": "סטודנט לפיזיקה ופילוסופיה",
+        "en": "Physics and Philosophy student",
+        "ar": "طالب في الفيزياء والفلسفة"
+      }
+    },
+    {
+      "id": "elad",
+      "photo": null,
+      "name": {
+        "he": "אלעד מרגלית",
+        "en": "Elad Margalit",
+        "ar": "إلعاد مرغليت"
+      },
+      "role": {
+        "he": "צוות לוגיסטיקה",
+        "en": "Logistics team",
+        "ar": "عضو فريق اللوجستيات"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ",
+        "en": "PPE student",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية"
+      }
+    },
+    {
+      "id": "ron",
+      "photo": null,
+      "name": {
+        "he": "רון עדן",
+        "en": "Ron Eden",
+        "ar": "رون عدن"
+      },
+      "role": {
+        "he": "ראש צוות מדיה",
+        "en": "Head of Media",
+        "ar": "رئيس فريق الميديا"
+      },
+      "bio": {
+        "he": "סטודנט לפילוסופיה ומזרח תיכון",
+        "en": "Philosophy and Middle Eastern Studies student",
+        "ar": "طالب في الفلسفة ودراسات الشرق الأوسط"
+      }
+    },
+    {
+      "id": "noam",
+      "photo": null,
+      "name": {
+        "he": "נועם גולדברג-קלמן",
+        "en": "Noam Goldberg-Kalman",
+        "ar": "نوعم غولدبرغ-كالمان"
+      },
+      "role": {
+        "he": "אחראית קשרי חוץ",
+        "en": "External Relations",
+        "ar": "مسؤولة العلاقات الخارجية"
+      },
+      "bio": {
+        "he": "סטודנטית למדעי הרוח, המרכז האקדמאי שלם",
+        "en": "Humanities student, Shalem College",
+        "ar": "طالبة في العلوم الإنسانية، المركز الأكاديمي شاليم"
+      }
+    },
+    {
+      "id": "yonni",
+      "photo": null,
+      "name": {
+        "he": "יונתן נהוראי",
+        "en": "Yonatan Nehoray",
+        "ar": "يوناتان نهوراي"
+      },
+      "role": null,
+      "bio": null
+    }
+  ]
+}
