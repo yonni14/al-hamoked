@@ -80,7 +80,8 @@
             background: #ffffff;
             border: 1px solid rgba(11, 26, 32, 0.06);
             border-radius: 6px;
-            padding: 34px 24px 30px;
+            padding: 0;
+            overflow: hidden;
             text-align: center;
             box-shadow: 0 4px 18px rgba(11, 26, 32, 0.06);
             transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
@@ -113,15 +114,15 @@
         }
 
         /* ===== אפקט 4: ספוטלייט ===== */
-        /* דסקטופ (יש hover): הכרטיס מתחת לעכבר נאור באדום, השאר מעומעמים */
+        /* דסקטופ (יש hover): הכרטיס מתחת לעכבר מודגש בצל ניטרלי עדין, השאר מעומעמים */
         @media (hover: hover) and (pointer: fine) {
             .team-grid:hover .team-card.in:not(:hover) {
                 opacity: 0.5;
             }
 
             .team-card.in:hover {
-                transform: translateY(-5px);
-                box-shadow: 0 16px 38px rgba(230, 57, 70, 0.3);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 26px rgba(11, 26, 32, 0.16);
             }
         }
 
@@ -133,8 +134,8 @@
 
             .team-grid .team-card.in.spotlit {
                 opacity: 1;
-                transform: translateY(-3px);
-                box-shadow: 0 12px 32px rgba(230, 57, 70, 0.28);
+                transform: translateY(-2px);
+                box-shadow: 0 8px 22px rgba(11, 26, 32, 0.14);
             }
         }
 
@@ -154,28 +155,32 @@
             }
         }
 
+        /* אזור התמונה: שני שליש עליונים של הכרטיס, מקצה לקצה */
+        .team-photo-area {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
         .team-photo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            margin: 0 auto 20px;
+            display: block;
         }
 
         .team-photo-initials {
             display: flex;
             align-items: center;
             justify-content: center;
-            background: var(--deep-bg);
-            color: var(--pearl);
-            font-size: 2rem;
+            background: #e3e9e7;
+            color: var(--deep-bg);
+            font-size: 3.2rem;
             font-weight: 700;
-            border: 3px solid var(--accent-glow);
         }
 
-        img.team-photo {
-            display: block;
-            border: 3px solid var(--accent-glow);
+        .team-body {
+            padding: 20px 18px 24px;
         }
 
         .team-line {
