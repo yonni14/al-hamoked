@@ -71,12 +71,14 @@
         }
 
         .team-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
         }
 
         .team-card {
+            flex: 0 0 calc(20% - 19.2px);
             background: #ffffff;
             border: 1px solid rgba(11, 26, 32, 0.06);
             border-radius: 8px;
@@ -181,6 +183,7 @@
 
         .team-body {
             padding: 20px 18px 24px;
+            text-align: start;
         }
 
         .team-line {
@@ -201,8 +204,8 @@
         }
 
         .team-role {
-            color: var(--accent-red);
-            font-weight: 700;
+            color: var(--dark-text);
+            font-weight: 500;
             font-size: 1rem;
         }
 
@@ -221,8 +224,8 @@
         }
 
         @media (max-width: 992px) {
-            .team-grid {
-                grid-template-columns: repeat(2, 1fr);
+            .team-card {
+                flex-basis: calc(33.333% - 16px);
             }
         }
 
@@ -236,8 +239,11 @@
             }
 
             .team-grid {
-                grid-template-columns: 1fr;
                 gap: 20px;
+            }
+
+            .team-card {
+                flex-basis: calc(50% - 10px);
             }
         }
     </style>
@@ -360,7 +366,7 @@
         </footer>
     </div>
 
-    <script src="js/team.js?v=3"></script>
+    <script src="js/team.js?v=4"></script>
 </body>
 
 </html>
