@@ -245,7 +245,11 @@
                     <!-- גרף ה-SVG באמצע -->
                     <div style="flex: 1.5; text-align: center; padding: 0 20px;">
                         <img id="resChartImg" src="" alt="גרף הצבעות"
-                            style="width: 100%; max-width: 250px; height: auto;">
+                            style="width: 100%; max-width: 305px; height: auto;">
+                        <div id="resAbstainD">
+                            <span class="res-abstain-num" style="font-size: 1.15rem; font-weight: 700;"></span>
+                            <span style="font-size: 0.95rem; opacity: 0.6;" data-i18n="modal_abstained">נמנעים</span>
+                        </div>
                     </div>
 
                     <!-- נתוני צד ב' (שמאל) -->
@@ -258,6 +262,12 @@
                             <span style="font-size: 1rem; opacity: 0.6;" data-i18n="modal_votes">קולות</span>
                             <!-- מופיע פעמיים במודל, הוסף לשניהם -->
                         </div>
+                    </div>
+
+                    <!-- נתוני נמנעים (מובייל בלבד) -->
+                    <div id="resAbstainM" style="text-align: center;">
+                        <span class="res-abstain-num" style="font-size: 1.5rem; font-weight: 900; line-height: 1.1; display: block;"></span>
+                        <span style="font-size: 0.8rem; opacity: 0.6;" data-i18n="modal_abstained">נמנעים</span>
                     </div>
                 </div>
 
