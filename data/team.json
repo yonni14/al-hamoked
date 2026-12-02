@@ -2,7 +2,7 @@
   "members": [
     {
       "id": "adam",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232510531-bdcf67efd2c0.webp",
       "name": {
         "he": "אדם פרימן",
         "en": "Adam Freeman",
@@ -40,7 +40,7 @@
     },
     {
       "id": "evyatar",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232558800-84e4a6a5f1ca.webp",
       "name": {
         "he": "אביתר מנדלוביץ׳",
         "en": "Evyatar Mendelovici",
@@ -59,7 +59,7 @@
     },
     {
       "id": "avi",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232548557-59a7dfdeffc4.webp",
       "name": {
         "he": "אבי רוזנר",
         "en": "Avi Rosner",
@@ -78,7 +78,7 @@
     },
     {
       "id": "ron",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232569526-bfd1a3cc46f6.webp",
       "name": {
         "he": "רון עדן",
         "en": "Ron Eden",
@@ -116,7 +116,7 @@
     },
     {
       "id": "tomer",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232574980-b3a8118bc64b.webp",
       "name": {
         "he": "תומר קדרון",
         "en": "Tomer Kadron",
@@ -135,7 +135,7 @@
     },
     {
       "id": "noam",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232564132-664b09c6cd9b.webp",
       "name": {
         "he": "נעם גולדברג-קלמן",
         "en": "Noam Goldberg-Kalman",
@@ -154,7 +154,7 @@
     },
     {
       "id": "elad",
-      "photo": null,
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232553920-49b38389faed.webp",
       "name": {
         "he": "אלעד מרגלית",
         "en": "Elad Margalit",
