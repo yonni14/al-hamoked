@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="הצוות מאחורי פורום הדיבייט 'על המוקד' - מי אנחנו.">
+    <title>מי אנחנו | על המוקד</title>
+
+    <meta property="og:title" content="מי אנחנו | על המוקד">
+    <meta property="og:description" content="האנשים מאחורי הפורום.">
+    <meta property="og:url" content="https://alhamoked.co.il/about.html">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/png" href="assets/logos/color-icon.svg">
+
+    <link rel="stylesheet" href="css/style.css?v=tba-20261130b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;700;900&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;700;900&display=swap" media="print"
+        onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;700;900&display=swap">
+    </noscript>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-80YD1XNTTD"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-80YD1XNTTD');
+    </script>
+
+    <style>
+        /* ===== עמוד מי אנחנו ===== */
+        .team-page {
+            min-height: 70vh;
+            padding: 150px 20px 90px;
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .team-title {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: var(--dark-text);
+        }
+
+        .team-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-red);
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .team-intro {
+            color: #475569;
+            font-size: 1.15rem;
+            margin-top: 18px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .team-card {
+            background: #ffffff;
+            border: 1px solid rgba(11, 26, 32, 0.06);
+            border-radius: 6px;
+            padding: 34px 24px 30px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(11, 26, 32, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+            position: relative;
+        }
+
+        /* ===== אפקט 5: כניסה מדורגת עם קפיצה קטנה ===== */
+        .team-card {
+            opacity: 0;
+            transform: translateY(26px);
+        }
+
+        .team-card.in {
+            opacity: 1;
+            transform: none;
+            animation: teamCardIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+            animation-delay: var(--d, 0ms);
+        }
+
+        @keyframes teamCardIn {
+            from {
+                opacity: 0;
+                transform: translateY(26px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== אפקט 4: ספוטלייט ===== */
+        /* דסקטופ (יש hover): הכרטיס מתחת לעכבר נאור באדום, השאר מעומעמים */
+        @media (hover: hover) and (pointer: fine) {
+            .team-grid:hover .team-card.in:not(:hover) {
+                opacity: 0.5;
+            }
+
+            .team-card.in:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 16px 38px rgba(230, 57, 70, 0.3);
+            }
+        }
+
+        /* מובייל (אין hover): הכרטיס במרכז המסך או שנגעו בו מקבל ספוטלייט */
+        @media (hover: none) {
+            .team-grid .team-card.in {
+                opacity: 0.72;
+            }
+
+            .team-grid .team-card.in.spotlit {
+                opacity: 1;
+                transform: translateY(-3px);
+                box-shadow: 0 12px 32px rgba(230, 57, 70, 0.28);
+            }
+        }
+
+
+        /* כיבוד העדפת תנועה מופחתת */
+        @media (prefers-reduced-motion: reduce) {
+            .team-card,
+            .team-card.in {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .team-grid:hover .team-card.in:not(:hover) {
+                opacity: 1;
+            }
+        }
+
+        .team-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+        }
+
+        .team-photo-initials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--deep-bg);
+            color: var(--pearl);
+            font-size: 2rem;
+            font-weight: 700;
+            border: 3px solid var(--accent-glow);
+        }
+
+        img.team-photo {
+            display: block;
+            border: 3px solid var(--accent-glow);
+        }
+
+        .team-line {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .team-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-text);
+        }
+
+        .team-sep {
+            color: #94a3b8;
+            margin: 0 6px;
+            font-weight: 400;
+        }
+
+        .team-role {
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .team-bio {
+            color: #475569;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .nav-link.current {
+            opacity: 1;
+        }
+
+        .nav-link.current::after {
+            width: 100%;
+        }
+
+        @media (max-width: 992px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .team-page {
+                padding: 110px 15px 70px;
+            }
+
+            .team-title {
+                font-size: 2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="section-light">
+    <header id="main-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="header-logo">
+                <img src="assets/logos/al-hamoked-logo.svg" alt="על המוקד">
+            </a>
+
+            <div class="header-nav-wrapper">
+                <nav class="main-nav">
+                    <a href="index.html#vision" class="nav-link" data-i18n="nav_vision">חזון</a>
+                    <a href="index.html#archive" class="nav-link" data-i18n="nav_archive">ארכיון</a>
+                    <a href="index.html#launch" id="navLaunchLink" class="nav-link" style="display: none;"
+                        data-i18n="nav_launch">האירוע הקרוב</a>
+                    <a href="index.html#future" class="nav-link" data-i18n="nav_future">במורד הדרך</a>
+                    <a href="index.html#contact" class="nav-link" data-i18n="nav_contact">צרו קשר</a>
+                    <a href="about.html" class="nav-link current" aria-current="page" data-i18n="nav_about">מי אנחנו</a>
+
+                    <div class="mobile-lang-item">
+                        <select class="lang-selector mobile-selector">
+                            <option value="he">עברית</option>
+                            <option value="en">English</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="lang-switcher desktop-only" style="margin-right: 15px;">
+                <select class="lang-selector desktop-selector"
+                    style="padding: 6px 0; background: transparent; color: inherit; border: none; outline: none; font-family: inherit; cursor: pointer; font-size: 1.1rem; font-weight: 700;">
+                    <option value="he" style="color: #000;">עברית</option>
+                    <option value="en" style="color: #000;">English</option>
+                    <option value="ar" style="color: #000;">العربية</option>
+                </select>
+            </div>
+
+            <button class="hamburger" aria-label="תפריט ניווט">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="team-page">
+        <div class="container">
+            <div class="team-header">
+                <h1 class="team-title" data-i18n="about_title">מי אנחנו</h1>
+                <p class="team-intro" data-i18n="about_intro">האנשים מאחורי הפורום.</p>
+            </div>
+            <div id="teamGrid" class="team-grid"></div>
+        </div>
+    </main>
+
+        <div class="bottom-unified-wrapper">
+        <footer>
+            <div class="container">
+                <div class="footer-split">
+
+                    <!-- הקונטיינר שעוטף את הכותרת ואת הרשתות החברתיות ושומר עליהם יחד -->
+                    <div class="footer-community">
+                        <h3 class="social-title" data-i18n="footer_title">יש עוד אירועים בקרוב!<br>בואו נהיה בקשר:</h3>
+                        <div class="social-links">
+                            <a href="https://chat.whatsapp.com/I3DnyLLLv55Es70sIE0f7J?s=cl&p=i&ilr=4" target="_blank"
+                                title="WhatsApp">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12.004 0c-6.621 0-11.996 5.377-11.996 11.997 0 2.112.549 4.161 1.591 5.965l-1.591 5.814 5.952-1.56c1.751.954 3.722 1.458 5.728 1.458 6.621 0 12.012-5.388 12.012-12.012.001-6.62-5.381-11.962-11.996-11.962zm5.782 16.632c-.244.686-1.213 1.252-1.854 1.341-.441.062-1.015.086-1.631-.11-.383-.122-.863-.294-1.467-.554-2.571-1.104-4.225-3.732-4.353-3.903-.128-.171-.941-1.252-.941-2.389 0-1.137.592-1.694.803-1.926.211-.232.459-.289.613-.289.155 0 .309 0 .443.007.143.007.337-.054.527.403.194.464.664 1.618.723 1.741.059.122.099.264.019.423-.08.158-.12.257-.239.396-.12.139-.253.309-.36.423-.121.121-.247.253-.102.502.146.249.645 1.065 1.385 1.723.954.851 1.755 1.114 2.004 1.238.249.124.394.104.542-.067.148-.171.632-.734.801-.984.168-.249.337-.208.567-.123.23.085 1.458.687 1.707.812.249.124.415.184.476.288.06.104.06.602-.184 1.288z" />
+                                </svg>
+                            </a>
+                            <a href="https://x.com/@alhamoked" target="_blank" title="Twitter / X">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                                </svg>
+                            </a>
+                            <a href="https://instagram.com/al.hamoked" target="_blank" title="Instagram">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.facebook.com/people/%D7%A2%D7%9C-%D7%94%D7%9E%D7%95%D7%A7%D7%93/61590859794028/"
+                                target="_blank" title="Facebook">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.youtube.com/@al.hamoked" target="_blank" title="YouTube">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93 0.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- הקונטיינר של הלוגואים השותפים -->
+                    <div class="footer-partners">
+                        <div class="partners-banner">
+                            <img src="assets/logos/white-logo.svg" alt="על המוקד" class="brand-logo">
+                            <img src="assets/logos/museumLogo.svg" alt="מוזיאון הכנסת" class="musiom-logo">
+                            <img src="assets/logos/huji-logo.svg" alt="האוניברסיטה העברית">
+                            <img src="assets/logos/aguda.svg" alt="אגודה" class="resize-logo">
+                        </div>
+                    </div>
+
+                </div>
+
+                <p style="opacity: 0.3; font-size: 0.9rem; margin-top: 40px; text-align: center;"
+                    data-i18n="footer_copyright">על המוקד © 2026</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/team.js?v=1"></script>
+</body>
+
+</html>
