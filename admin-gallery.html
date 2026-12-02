@@ -77,11 +77,11 @@ function addedOf(k){return scopes.filter(function(s){return s.k===k})[0].photos.
 function toBlob(file){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var m=1800,w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,m/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/webp',0.82)};im.onerror=function(){rej()};im.src=u})}
 function rid(){var a=new Uint8Array(6);crypto.getRandomValues(a);return [].map.call(a,function(x){return x.toString(16).padStart(2,'0')}).join('')}
 $('addb').onclick=function(){$('file').click()};
-$('file').onchange=function(){var fs=[].slice.call($('file').files);$('file').value='';if(!fs.length)return;var k=cur,n=0,ok=0;
- (function next(){if(n>=fs.length){msg('הועלו '+ok+' מתוך '+fs.length+'. הן בסוף הרשימה, לחצו "שמירת סדר" כדי לפרסם.');render();return}
+$('file').onchange=function(){var fs=[].slice.call($('file').files);$('file').value='';if(!fs.length)return;var k=cur,n=0,ok=0,lastErr='';
+ (function next(){if(n>=fs.length){msg('הועלו '+ok+' מתוך '+fs.length+(ok?'. הן בסוף הרשימה, לחצו "שמירת סדר" כדי לפרסם.':'. ההעלאה נכשלה '+lastErr));render();return}
   msg('מעלה '+(n+1)+' מתוך '+fs.length+'...');var f=fs[n++];
   toBlob(f).then(function(b){var name='main-'+Date.now()+'-'+rid()+'.webp',path=(k==='main'?'main/':'events/')+name;
-   return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok)throw 0;
+   return fetch(B+'/storage/v1/object/gallery/'+path,{method:'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+token,'Content-Type':'image/webp','x-upsert':'false'},body:b}).then(function(r){if(!r.ok){return r.text().then(function(t){lastErr=r.status+' '+t.slice(0,100);throw 0})}
     var src=B+'/storage/v1/object/public/gallery/'+path,id=name;scopes.filter(function(s){return s.k===k})[0].photos.push({id:id,src:src,added:1});draft[k].order.push(id);ok++})}).catch(function(){}).then(next)})()};
 $('out').onclick=function(){token=null;location.reload()};
 })();
