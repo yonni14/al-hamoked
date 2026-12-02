@@ -956,6 +956,7 @@
 "eventType": "Full Debate:",
 "results": {
 "sideA": {"votes": 33, "color": "#90ED7D"},
+"abstain": 39,
 "sideB": {"votes": 40, "color": "#7CB5EC"}
 },
         "date": "30/11/2026",
