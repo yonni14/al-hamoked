@@ -18,11 +18,20 @@
     function applyMain() {
         var track = document.getElementById('galleryTrack');
         if (!track || !rows || !rows.main) return;
-        var imgs = Array.prototype.slice.call(track.querySelectorAll(':scope > img.flex-img'));
+        var imgs = Array.prototype.slice.call(track.querySelectorAll(':scope > img.flex-img, :scope > a.static-card'));
         if (!imgs.length) return;
+        function elKey(el) { if (el.tagName === 'A') { var bi = el.querySelector('img.card-bg-img'); return bi ? key(bi.getAttribute('src')) : ''; } return key(el.getAttribute('src')); }
+        function mkArticle(a) {
+            var l = document.createElement('a'); l.href = a.link; l.target = '_blank'; l.rel = 'noopener'; l.className = 'event-card-img auto-width static-card';
+            var im = document.createElement('img'); im.src = a.src; im.alt = a.title || a.source || ''; im.loading = 'lazy'; im.decoding = 'async'; im.className = 'card-bg-img';
+            var ov = document.createElement('div'); ov.className = 'card-text-overlay';
+            var s1 = document.createElement('span'); s1.className = 'event-date'; s1.textContent = a.source || '';
+            var s2 = document.createElement('span'); s2.className = 'event-card-title'; s2.textContent = a.title || '';
+            ov.appendChild(s1); ov.appendChild(s2); l.appendChild(im); l.appendChild(ov); return l;
+        }
         var added = (rows.main.added || []);
-        added.forEach(function (a) { if (!a || !/^https:\/\//.test(a.src || '')) return; var im = document.createElement('img'); im.src = a.src; im.alt = 'תמונת אווירה'; im.className = 'flex-img'; im.loading = 'lazy'; im.decoding = 'async'; imgs.push(im); });
-        var out = reorder(imgs, function (el) { return key(el.getAttribute('src')); }, rows.main);
+        added.forEach(function (a) { if (!a || !/^https:\/\//.test(a.src || '')) return; if (a.link) { if (/^https?:\/\//.test(a.link)) imgs.push(mkArticle(a)); return; } var im = document.createElement('img'); im.src = a.src; im.alt = 'תמונת אווירה'; im.className = 'flex-img'; im.loading = 'lazy'; im.decoding = 'async'; imgs.push(im); });
+        var out = reorder(imgs, elKey, rows.main);
         imgs.forEach(function (el) { if (out.indexOf(el) < 0) el.remove(); });
         out.forEach(function (el) { track.appendChild(el); });
     }
