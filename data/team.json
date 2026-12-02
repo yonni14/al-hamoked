@@ -20,6 +20,25 @@
       }
     },
     {
+      "id": "yonni",
+      "photo": null,
+      "name": {
+        "he": "יהונתן נהוראי",
+        "en": "Yehonatan Nehorai",
+        "ar": "يهوناتان نهوراي"
+      },
+      "role": {
+        "he": "סגן יו״ר",
+        "en": "Vice Chair",
+        "ar": "نائب الرئيس"
+      },
+      "bio": {
+        "he": "סטודנט לפכ״מ",
+        "en": "PPE student",
+        "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية"
+      }
+    },
+    {
       "id": "evyatar",
       "photo": null,
       "name": {
@@ -132,17 +151,6 @@
         "en": "Humanities student, Shalem College",
         "ar": "طالبة في العلوم الإنسانية، المركز الأكاديمي شاليم"
       }
-    },
-    {
-      "id": "yonni",
-      "photo": null,
-      "name": {
-        "he": "יונתן נהוראי",
-        "en": "Yonatan Nehoray",
-        "ar": "يوناتان نهوراي"
-      },
-      "role": null,
-      "bio": null
     }
   ]
 }
