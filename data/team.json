@@ -2,7 +2,7 @@
   "members": [
     {
       "id": "adam",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232510531-bdcf67efd2c0.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/adam2.webp",
       "name": {
         "he": "אדם פרימן",
         "en": "Adam Freeman",
@@ -21,7 +21,7 @@
     },
     {
       "id": "noga",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/noga2.webp",
       "name": {
         "he": "נגה דרור",
         "en": "Noga Dror",
@@ -40,7 +40,7 @@
     },
     {
       "id": "yonni",
-      "photo": "https://gallery.alhamoked.co.il/team/yonni.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/yonni2.webp",
       "name": {
         "he": "יהונתן נהוראי",
         "en": "Yehonatan Nehorai",
@@ -59,7 +59,7 @@
     },
     {
       "id": "noam",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232564132-664b09c6cd9b.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/noam2.webp",
       "name": {
         "he": "נעם גולדברג-קלמן",
         "en": "Noam Goldberg-Kalman",
@@ -78,7 +78,7 @@
     },
     {
       "id": "evyatar",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232558800-84e4a6a5f1ca.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/evyatar2.webp",
       "name": {
         "he": "אביתר מנדלוביץ׳",
         "en": "Evyatar Mendelovici",
@@ -97,7 +97,7 @@
     },
     {
       "id": "avi",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232548557-59a7dfdeffc4.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/avi2.webp",
       "name": {
         "he": "אבי רוזנר",
         "en": "Avi Rosner",
@@ -116,7 +116,7 @@
     },
     {
       "id": "ron",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232569526-bfd1a3cc46f6.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/ron2.webp",
       "name": {
         "he": "רון עדן",
         "en": "Ron Eden",
@@ -154,7 +154,7 @@
     },
     {
       "id": "elad",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232553920-49b38389faed.webp",
+      "photo": "https://gallery.alhamoked.co.il/team/elad2.webp",
       "name": {
         "he": "אלעד מרגלית",
         "en": "Elad Margalit",
@@ -173,3 +173,4 @@
     }
   ]
 }
+
