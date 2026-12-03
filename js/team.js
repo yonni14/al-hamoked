@@ -12,7 +12,7 @@ const TEAM_TRANSLATIONS = {
         nav_contact: "צרו קשר",
         nav_about: "מי אנחנו",
         about_title: "מי אנחנו",
-        about_intro: "האנשים מאחורי הפורום.",
+        about_intro: "השיח הציבורי בישראל הפך לקוטבי ומסוכן: הרשתות החברתיות מעניקות עדיפות לעימותים ולצעקות על פני תבונה ומקצועיות, והדיאלוג הפך לרדוד, ואנשים מכל הצדדים נסוגים לתיבות התהודה שלהם.<br><br>מתוך כך התכנסנו, קבוצת סטודנטים וסטודנטיות, חרדים, דתיים וחילונים, מכל רחבי הארץ, מתוך שכנוע משותף: אם איננו יכולים לדון בסוגיות הליבה שלנו מבלי לסגת לתיבות התהודה, עלינו ליצור במה אחרת.<br><br>הקמנו את \"על המוקד\", פורום ציבורי קבוע בהשראת האוקספורד יוניון. ללא הטיה פוליטית, סדר היום היחיד שלנו הוא החתירה לאמת באמצעות עימות רעיוני ואינטלקטואלי.",
         footer_title: "יש עוד אירועים בקרוב!<br>בואו נהיה בקשר:",
         footer_copyright: "על המוקד © 2026"
     },
@@ -24,7 +24,7 @@ const TEAM_TRANSLATIONS = {
         nav_contact: "Contact Us",
         nav_about: "Who We Are",
         about_title: "Who We Are",
-        about_intro: "The people behind the forum.",
+        about_intro: "Public discourse in Israel has become polarized and dangerous: social networks prioritize confrontations and shouting over wisdom and professionalism, dialogue has become shallow, and people on all sides are retreating into their echo chambers.<br><br>So we came together, a group of students, women and men, ultra-Orthodox, religious and secular, from all over the country, out of a shared conviction: if we cannot discuss our core issues without retreating into echo chambers, we must create a different stage.<br><br>We founded \"The Spotlight\", a permanent public forum inspired by the Oxford Union. With no political bias, our only agenda is the pursuit of truth through intellectual and ideological confrontation.",
         footer_title: "More events coming soon!<br>Let's stay in touch:",
         footer_copyright: "THE SPOTLIGHT © 2026"
     },
@@ -36,7 +36,7 @@ const TEAM_TRANSLATIONS = {
         nav_contact: "اتصل بنا",
         nav_about: "من نحن",
         about_title: "من نحن",
-        about_intro: "الأشخاص الذين يقفون وراء المنتدى.",
+        about_intro: "أصبح الخطاب العام في إسرائيل قطبيًا وخطيرًا: الشبكات الاجتماعية تمنح الأولوية للمواجهات والصراخ على الحكمة والمهنية، وأصبح الحوار سطحيًا، والناس من جميع الأطراف ينسحبون إلى غرف الصدى الخاصة بهم.<br><br>ومن هنا التقينا، مجموعة من الطلاب والطالبات، حريديم ومتدينون وعلمانيون، من جميع أنحاء البلاد، انطلاقًا من قناعة مشتركة: إذا كنا غير قادرين على مناقشة قضايانا الجوهرية دون الانسحاب إلى غرف الصدى، فعلينا أن ننشئ منصة أخرى.<br><br>أقمنا \"في البؤرة\"، منتدى عامًا دائمًا مستوحى من اتحاد أكسفورد. دون انحياز سياسي، جدول أعمالنا الوحيد هو السعي إلى الحقيقة من خلال مواجهة فكرية وعقلية.",
         footer_title: "المزيد من الأحداث قريباً!<br>دعونا نبقى على تواصل:",
         footer_copyright: "في البؤرة © 2026"
     }
@@ -166,7 +166,7 @@ function applyTeamLanguage(lang, { persist = true } = {}) {
 
 async function initTeamPage() {
     try {
-        const res = await fetch('data/team.json?v=11');
+        const res = await fetch('data/team.json?v=12');
         teamData = await res.json();
     } catch {
         teamData = { members: [] };
