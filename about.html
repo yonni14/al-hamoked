@@ -176,8 +176,12 @@
             }
         }
 
-        /* מובייל (אין hover): הכרטיס במרכז המסך או שנגעו בו מקבל ספוטלייט */
+        /* מובייל (אין hover): נגיעה בכרטיס מרימה אותו ומעמעמת את האחרים */
         @media (hover: none) {
+            .team-grid.has-spotlit .team-card.in:not(.spotlit) {
+                opacity: 0.72;
+            }
+
             .team-grid .team-card.in.spotlit {
                 opacity: 1;
                 transform: translateY(-2px);
@@ -427,7 +431,7 @@
         </footer>
     </div>
 
-    <script src="js/team.js?v=14"></script>
+    <script src="js/team.js?v=15"></script>
 </body>
 
 </html>
