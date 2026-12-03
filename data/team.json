@@ -20,6 +20,25 @@
       }
     },
     {
+      "id": "noga",
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
+      "name": {
+        "he": "נגה דרור",
+        "en": "Noga Dror",
+        "ar": "نوغا درور"
+      },
+      "role": {
+        "he": "רכזת סושיאל",
+        "en": "Social Coordinator",
+        "ar": "منسقة السوشيال"
+      },
+      "bio": {
+        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
+        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
+        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
+      }
+    },
+    {
       "id": "yonni",
       "photo": "https://gallery.alhamoked.co.il/team/yonni.webp",
       "name": {
@@ -36,6 +55,25 @@
         "he": "סטודנט לפכ״מ, האוניברסיטה העברית בירושלים",
         "en": "PPE student, The Hebrew University of Jerusalem",
         "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية، الجامعة العبرية في القدس"
+      }
+    },
+    {
+      "id": "noam",
+      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232564132-664b09c6cd9b.webp",
+      "name": {
+        "he": "נעם גולדברג-קלמן",
+        "en": "Noam Goldberg-Kalman",
+        "ar": "نوعم غولدبرغ-كالمان"
+      },
+      "role": {
+        "he": "רכזת קשרי חוץ",
+        "en": "External Relations Coordinator",
+        "ar": "منسقة العلاقات الخارجية"
+      },
+      "bio": {
+        "he": "סטודנטית למזרח התיכון ומדעי הרוח, המרכז האקדמי שלם",
+        "en": "Middle Eastern Studies and Humanities student, Shalem College",
+        "ar": "طالبة في دراسات الشرق الأوسط والعلوم الإنسانية، المركز الأكاديمي شاليم"
       }
     },
     {
@@ -112,44 +150,6 @@
         "he": "סטודנט לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
         "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
         "ar": "طالب في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
-      }
-    },
-    {
-      "id": "noga",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796233154880-4a09d4f7b88e.webp",
-      "name": {
-        "he": "נגה דרור",
-        "en": "Noga Dror",
-        "ar": "نوغا درور"
-      },
-      "role": {
-        "he": "רכזת סושיאל",
-        "en": "Social Coordinator",
-        "ar": "منسقة السوشيال"
-      },
-      "bio": {
-        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
-        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
-        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
-      }
-    },
-    {
-      "id": "noam",
-      "photo": "https://fhwrnscmpojwjnigzjch.supabase.co/storage/v1/object/public/gallery/events/main-1796232564132-664b09c6cd9b.webp",
-      "name": {
-        "he": "נעם גולדברג-קלמן",
-        "en": "Noam Goldberg-Kalman",
-        "ar": "نوعم غولدبرغ-كالمان"
-      },
-      "role": {
-        "he": "רכזת קשרי חוץ",
-        "en": "External Relations Coordinator",
-        "ar": "منسقة العلاقات الخارجية"
-      },
-      "bio": {
-        "he": "סטודנטית למזרח התיכון ומדעי הרוח, המרכז האקדמי שלם",
-        "en": "Middle Eastern Studies and Humanities student, Shalem College",
-        "ar": "طالبة في دراسات الشرق الأوسط والعلوم الإنسانية، المركز الأكاديمي شاليم"
       }
     },
     {
