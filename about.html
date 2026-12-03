@@ -168,12 +168,8 @@
         }
 
         /* ===== אפקט 4: ספוטלייט ===== */
-        /* דסקטופ (יש hover): הכרטיס מתחת לעכבר מודגש בצל ניטרלי עדין, השאר מעומעמים */
+        /* דסקטופ (יש hover): הכרטיס מתחת לעכבר מודגש בצל ניטרלי עדין */
         @media (hover: hover) and (pointer: fine) {
-            .team-grid:hover .team-card.in:not(:hover) {
-                opacity: 0.5;
-            }
-
             .team-card.in:hover {
                 transform: translateY(-3px);
                 box-shadow: 0 10px 26px rgba(11, 26, 32, 0.16);
