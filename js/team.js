@@ -162,7 +162,7 @@ function applyTeamLanguage(lang, { persist = true } = {}) {
 
 async function initTeamPage() {
     try {
-        const res = await fetch('data/team.json?v=20');
+        const res = await fetch('data/team.json?v=21');
         teamData = await res.json();
     } catch {
         teamData = { members: [] };
