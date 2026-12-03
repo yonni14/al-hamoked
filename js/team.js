@@ -22,7 +22,7 @@ const TEAM_TRANSLATIONS = {
         nav_launch: "Next Event",
         nav_future: "Upcoming",
         nav_contact: "Contact Us",
-        nav_about: "Who We Are",
+        nav_about: "About Us",
         about_title: "Who We Are",
         about_intro: "Public discourse in Israel has become polarized and dangerous: social networks prioritize confrontations and shouting over wisdom and professionalism, dialogue has become shallow, and people on all sides are retreating into their echo chambers.<br><br>Following this, we came together, a group of students, women and men, ultra-Orthodox, religious and secular, from all over the country, out of a shared conviction: if we cannot discuss our core issues without retreating into echo chambers, we must create a different stage.<br><br>We founded \"The Spotlight\", a permanent public forum inspired by the Oxford Union. With no political bias, our only agenda is the pursuit of truth through intellectual and ideological confrontation.",
         footer_title: "More events coming soon!<br>Let's stay in touch:",
@@ -161,7 +161,7 @@ function applyTeamLanguage(lang, { persist = true } = {}) {
 
 async function initTeamPage() {
     try {
-        const res = await fetch('data/team.json?v=27');
+        const res = await fetch('data/team.json?v=28');
         teamData = await res.json();
     } catch {
         teamData = { members: [] };
