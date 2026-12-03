@@ -128,10 +128,9 @@ function renderTeam(lang) {
 
         card.innerHTML = `<div class="team-photo-area">` + photoHtml + `</div>` +
             `<div class="team-body">` +
-            `<div class="team-line"><span class="team-name"></span>` +
-            (bio ? `<span class="team-sep" aria-hidden="true">|</span><span class="team-bio"></span>` : '') +
-            `</div>` +
+            `<div class="team-line"><span class="team-name"></span></div>` +
             (role ? `<div class="team-role"></div>` : '') +
+            (bio ? `<div class="team-bio-line"><span class="team-bio"></span></div>` : '') +
             `</div>`;
         card.querySelector('.team-name').textContent = name;
         if (bio) card.querySelector('.team-bio').textContent = bio;
@@ -162,7 +161,7 @@ function applyTeamLanguage(lang, { persist = true } = {}) {
 
 async function initTeamPage() {
     try {
-        const res = await fetch('data/team.json?v=23');
+        const res = await fetch('data/team.json?v=24');
         teamData = await res.json();
     } catch {
         teamData = { members: [] };
