@@ -52,6 +52,14 @@
         #future .speaker-info p { color: #102a33; }
         #future .speaker-info span { color: #475569; }
         .speaker-img { flex-shrink: 0; aspect-ratio: 1 / 1; }
+        .future-empty { text-align: center; padding: 30px 0 0; color: #475569; }
+        .future-empty p { font-size: 1.3rem; margin: 0 0 6px; }
+        .future-empty .future-empty-sub { font-weight: 700; color: #102a33; }
+        .future-empty svg { display: block; margin: 18px auto 0; width: 34px; height: 34px; stroke: var(--accent-red); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+        @media (min-width: 769px) {
+            #archive { padding-bottom: 90px !important; }
+            #launch { min-height: 0 !important; padding-bottom: 90px !important; }
+        }
     </style>
 <body>
     <section id="hero">
@@ -426,6 +434,11 @@
             <div class="event-list" id="futureEventsContainer">
 
             </div>
+            <div class="future-empty" id="futureEmpty" hidden>
+                <p data-i18n="future_empty_1">אנחנו עובדים על זה.</p>
+                <p class="future-empty-sub" data-i18n="future_empty_2">רוצים להציע נושא? כתבו לנו.</p>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+            </div>
         </div>
     </section>
 
@@ -567,7 +580,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="js/tickets-config.js?v=2"></script>
     <script src="js/tickets.js?v=2"></script>
-    <script src="js/main.js?v=events-20261203"></script>
+    <script src="js/main.js?v=events-20261206"></script>
     <script src="js/gallery-order.js?v=articles-20261202"></script>
     <script src="js/newsletter.js?v=1"></script>
 </body>
