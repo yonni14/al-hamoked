@@ -74,6 +74,8 @@ const staticTranslations = {
         modal_gallery: "מהאירוע",
         launch_details_hint: "+ לחצו לפרטים על נושא הדיון",
         future_title: "במוקד: עימותים קרובים",
+        future_empty_1: "אנחנו עובדים על זה.",
+        future_empty_2: "רוצים להציע נושא? כתבו לנו.",
         contact_label: "צרו קשר",
         contact_title: "יש לכם דיבייט שהייתם רוצים לראות?",
         contact_subtitle: "+ לחצו כאן לפתיחת טופס הפנייה",
@@ -163,6 +165,8 @@ const staticTranslations = {
         modal_gallery: "From the event",
         launch_details_hint: "+ Click for motion details",
         future_title: "In Focus: Upcoming Debates",
+        future_empty_1: "We are working on it.",
+        future_empty_2: "Want to suggest a topic? Write to us.",
         contact_label: "Contact Us",
         contact_title: "Is there a debate you'd like to see?",
         contact_subtitle: "+ Click here to open the contact form",
@@ -253,6 +257,8 @@ const staticTranslations = {
         modal_gallery: "من الحدث",
         launch_details_hint: "+ اضغط لمعرفة تفاصيل النقاش",
         future_title: "في التركيز: مناظرات قادمة",
+        future_empty_1: "نحن نعمل على ذلك.",
+        future_empty_2: "هل تريد اقتراح موضوع؟ اكتب لنا.",
         contact_label: "اتصل بنا",
         contact_title: "هل هناك مناظرة تود رؤيتها؟",
         contact_subtitle: "+ اضغط هنا لفتح نموذج الاتصال",
@@ -962,6 +968,9 @@ async function loadEventsData(lang = 'he') {
 
         if (futureContainer) {
             futureContainer.innerHTML = '';
+
+            const futureEmptyEl = document.getElementById('futureEmpty');
+            if (futureEmptyEl) futureEmptyEl.hidden = futureEvents.length > 0;
 
             futureEvents.forEach(event => {
                 let speakersHTML = '';
