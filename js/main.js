@@ -1072,6 +1072,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.classList.add('active');
                 const targetId = btn.getAttribute('data-target');
                 document.getElementById(targetId).classList.add('active');
+                if (targetId === 'archiveTrack') document.getElementById('archiveScroll').scrollLeft = 0;
             });
         });
 
@@ -1093,17 +1094,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     // ==========================================
-    // גלילה אוטומטית של הגלריה והארכיון
+    // גלילה אוטומטית של הגלריה בלבד
     // ==========================================
     const archiveContainer = document.getElementById('archiveScroll');
 
-    if (archiveContainer) {
+    const galleryTrack = document.getElementById('galleryTrack');
+    const pastTrack = document.getElementById('archiveTrack');
+
+    if (archiveContainer && galleryTrack && pastTrack) {
         let scrollSpeed = 0.8; // מהירות הגלילה (פיקסלים לפריים)
         let isAutoScrolling = true;
         let animationFrameId;
 
         function autoScroll() {
-            if (isAutoScrolling) {
+            if (isAutoScrolling && galleryTrack.classList.contains('active')) {
                 const isRTL = document.documentElement.dir === 'rtl';
 
                 // חישוב הקצה המקסימלי האפשרי לגלילה
@@ -1148,6 +1152,36 @@ document.addEventListener('DOMContentLoaded', () => {
                 isAutoScrolling = true;
             }, 1200);
         }, { passive: true });
+
+        // Mouse drag on the archive only. Touch and trackpads use native scrolling.
+        let drag = null;
+        let suppressDragClick = false;
+        archiveContainer.addEventListener('pointerdown', event => {
+            suppressDragClick = false;
+            if (!pastTrack.classList.contains('active') || event.pointerType !== 'mouse' || event.button !== 0) return;
+            drag = { id: event.pointerId, x: event.clientX, left: archiveContainer.scrollLeft, moved: false };
+        });
+        window.addEventListener('pointermove', event => {
+            if (!drag || drag.id !== event.pointerId) return;
+            if (!(event.buttons & 1)) { drag = null; return; }
+            const distance = event.clientX - drag.x;
+            if (!drag.moved && Math.abs(distance) < 6) return;
+            event.preventDefault();
+            drag.moved = suppressDragClick = true;
+            archiveContainer.scrollLeft = drag.left - distance;
+        });
+        archiveContainer.addEventListener('dragstart', event => {
+            if (drag) event.preventDefault();
+        });
+        ['pointerup', 'pointercancel', 'blur'].forEach(type => {
+            window.addEventListener(type, () => { drag = null; });
+        });
+        archiveContainer.addEventListener('click', event => {
+            if (!suppressDragClick || !event.detail) return;
+            suppressDragClick = false;
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
     }
 
     // ג. הפעלת תפריט המבורגר במובייל
