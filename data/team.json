@@ -20,25 +20,6 @@
       }
     },
     {
-      "id": "noga",
-      "photo": "https://gallery.alhamoked.co.il/team/noga2.webp",
-      "name": {
-        "he": "נגה דרור",
-        "en": "Noga Dror",
-        "ar": "نوغا درور"
-      },
-      "role": {
-        "he": "רכזת סושיאל",
-        "en": "Social Coordinator",
-        "ar": "منسقة السوشيال"
-      },
-      "bio": {
-        "he": "סטודנטית לפכ״מ ואמירים רוח, האוניברסיטה העברית בירושלים",
-        "en": "PPE and Amirim Humanities student, The Hebrew University of Jerusalem",
-        "ar": "طالبة في الفلسفة والاقتصاد والعلوم السياسية وبرنامج أميريم للعلوم الإنسانية، الجامعة العبرية في القدس"
-      }
-    },
-    {
       "id": "yonni",
       "photo": "https://gallery.alhamoked.co.il/team/yonni3.webp",
       "name": {
