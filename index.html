@@ -60,7 +60,38 @@
             #archive { padding-bottom: 90px !important; }
             #launch { min-height: 0 !important; padding-bottom: 90px !important; }
         }
-    </style>
+
+/* The Dec 22 source graphic already contains both rounds and all three choices. */
+#modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) {
+    display: flex !important;
+    justify-content: center !important;
+    padding: clamp(6px, 2vw, 20px) !important;
+}
+#modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) > div:not(:nth-child(2)) {
+    display: none !important;
+}
+#modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) > div:nth-child(2) {
+    flex: 0 1 520px !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+#resChartImg[src$="event-2026-12-22-results.svg"] {
+    display: block;
+    width: 100% !important;
+    max-width: none !important;
+    margin-inline: auto;
+    border-radius: 6px;
+}
+#dec22ResultsSummary > div { display: none; }
+#modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #dec22ResultsSummary {
+    margin-top: .7rem;
+    font-size: .93rem;
+    line-height: 1.55;
+}
+html:lang(he) #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #dec22ResultsSummary > :lang(he),
+html:lang(en) #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #dec22ResultsSummary > :lang(en),
+html:lang(ar) #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #dec22ResultsSummary > :lang(ar) { display: block; }
+</style>
 <body>
     <section id="hero">
 
@@ -255,6 +286,15 @@
                     <div style="flex: 1.5; text-align: center; padding: 0 20px;">
                         <img id="resChartImg" src="" alt="גרף הצבעות"
                             style="width: 100%; max-width: 305px; height: auto;">
+
+                        <div id="dec22ResultsSummary">
+                            <div lang="he"><strong>הצבעת פתיחה</strong>: בעד <bdi>27%</bdi> · נמנעים <bdi>13%</bdi> · נגד <bdi>60%</bdi><br>
+                                <strong>הצבעת סיום</strong>: בעד <bdi>24%</bdi> · נמנעים <bdi>5%</bdi> · נגד <bdi>71%</bdi></div>
+                            <div lang="en"><strong>Opening vote</strong>: For <bdi>27%</bdi> · Abstained <bdi>13%</bdi> · Against <bdi>60%</bdi><br>
+                                <strong>Closing vote</strong>: For <bdi>24%</bdi> · Abstained <bdi>5%</bdi> · Against <bdi>71%</bdi></div>
+                            <div lang="ar"><strong>التصويت الافتتاحي</strong>: مع <bdi>27%</bdi> · امتناع <bdi>13%</bdi> · ضد <bdi>60%</bdi><br>
+                                <strong>التصويت الختامي</strong>: مع <bdi>24%</bdi> · امتناع <bdi>5%</bdi> · ضد <bdi>71%</bdi></div>
+                        </div>
                         <div id="resAbstainD">
                             <span class="res-abstain-num" style="font-size: 1.15rem; font-weight: 700;"></span>
                             <span style="font-size: 0.95rem; opacity: 0.6;" data-i18n="modal_abstained">נמנעים</span>
