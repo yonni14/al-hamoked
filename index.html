@@ -67,16 +67,16 @@
 #modalVoteResults.vote-rounds .archive-vote-dashboard { display: none !important; }
 #modalVoteResults .vote-comparison {
     width: min(100%, 520px); box-sizing: border-box; margin-inline: auto;
-    padding: clamp(15px, 4vw, 32px) clamp(12px, 3vw, 24px) clamp(24px, 5vw, 48px);
-    border-radius: 8px; color: #fff; background: #1B515D; text-align: center;
+    padding-inline: clamp(12px, 3vw, 24px);
+    color: #fff; text-align: center;
     container-type: inline-size;
 }
-#modalVoteResults .vote-comparison-motion { margin: 0 auto 2cqw; max-width: 87%; font-size: clamp(.82rem, 4cqw, 1.25rem); font-weight: 900; line-height: 1.25; text-wrap: balance; }
 #modalVoteResults .vote-comparison-dots { display: block; width: 100%; height: auto; }
-#modalVoteResults .vote-comparison-legend { display: flex; align-items: baseline; justify-content: center; gap: 1.4cqw; margin: 3.6cqw 0 4.3cqw; font-size: clamp(.6rem, 3.25cqw, .95rem); }
-#modalVoteResults .vote-comparison-legend span { white-space: nowrap; }
+#modalVoteResults .vote-comparison-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; margin: 3.6cqw 2.5% 4.3cqw; font-size: clamp(.6rem, 3.25cqw, .95rem); }
+#modalVoteResults .vote-comparison-legend > span { display: grid; justify-self: center; justify-items: center; gap: 2px; white-space: nowrap; line-height: 1.15; }
+#modalVoteResults .vote-comparison-legend > span:first-child { justify-self: start; }
+#modalVoteResults .vote-comparison-legend > span:last-child { justify-self: end; }
 #modalVoteResults .vote-comparison-legend bdi:first-child { font-size: clamp(.9rem, 5.7cqw, 1.75rem); font-weight: 900; }
-#modalVoteResults .vote-comparison-legend > span + span::before { content: '·'; margin-inline-end: 1.2cqw; }
 #modalVoteResults .vote-strip { margin-inline: 2.5%; }
 #modalVoteResults .vote-strip + .vote-strip { margin-block-start: 2.8cqw; }
 #modalVoteResults .vote-strip-heading { margin: 0; text-align: right; font-size: clamp(.69rem, 3.4cqw, 1.05rem); font-weight: 900; line-height: 1.25; }
@@ -609,7 +609,7 @@
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="js/tickets-config.js?v=2"></script>
     <script src="js/tickets.js?v=2"></script>
-    <script src="js/main.js?v=archive-20261224-comparison"></script>
+    <script src="js/main.js?v=archive-20261224-card-surface"></script>
     <script src="js/gallery-order.js?v=articles-20261202"></script>
     <script src="js/newsletter.js?v=1"></script>
 </body>
