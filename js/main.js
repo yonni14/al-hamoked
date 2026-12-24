@@ -551,77 +551,78 @@ function paintVoteDashboard(dashboard, results, sides) {
     dashboard.querySelectorAll('.res-abstain-num').forEach(el => { el.textContent = hasAbstain ? abstain : ''; });
 }
 
-function appendRoundSummary(wrap, results, sides, heading, labels) {
-    const counts = [results.sideA.votes, results.abstain || 0, results.sideB.votes];
-    const total = counts.reduce((sum, n) => sum + n, 0);
-    const summary = document.createElement('p');
-    summary.className = 'vote-round-summary';
-    summary.dataset.voteRoundExtra = '';
-    const title = document.createElement('strong');
-    title.textContent = heading;
-    summary.append(title, ` (${total} ${labels.modal_voters}): `);
-    [sides?.sideA?.name, labels.modal_abstained, sides?.sideB?.name].forEach((label, i) => {
-        if (i > 0) summary.append(' · ');
-        const choice = document.createElement('span');
-        choice.className = 'round-choice';
-        const value = document.createElement('bdi');
-        const percent = total ? Math.round(counts[i] * 100 / total) : 0;
-        value.textContent = `${percent}% (${counts[i]})`;
-        choice.append(`${label || ''} `, value);
-        summary.append(choice);
-    });
-    wrap.append(summary);
+function voteComparisonParts(results, sides, labels) {
+    const rows = [
+        { name: sides?.sideA?.name || '', votes: results.sideA.votes, color: voteSideColor(results, 'sideA') },
+        { name: labels.modal_abstained, votes: results.abstain || 0, color: '#FFFFFF' },
+        { name: sides?.sideB?.name || '', votes: results.sideB.votes, color: voteSideColor(results, 'sideB') }
+    ];
+    const total = rows.reduce((sum, row) => sum + row.votes, 0);
+    return rows.map(part => ({ ...part, percent: total ? part.votes * 100 / total : 0 }));
 }
 
-function makeVoteRoundHeading(title) {
-    const heading = document.createElement('h4');
-    heading.className = 'motion-label vote-round-title';
-    heading.dataset.voteRoundExtra = '';
+function makeVoteComparisonLabel(part, colored) {
+    const label = document.createElement('span');
+    const number = document.createElement('bdi');
+    number.textContent = `${Math.round(part.percent)}%`;
+    if (colored) number.style.color = part.color;
+    const name = document.createElement('bdi');
+    name.textContent = part.name;
+    label.append(number, ' ', name);
+    label.title = `${part.name}: ${part.votes}`;
+    return label;
+}
+
+function makeVoteComparisonStrip(round, title, parts) {
+    const strip = document.createElement('div');
+    strip.className = 'vote-strip';
+    strip.dataset.voteRound = round;
+    const heading = document.createElement('h5');
+    heading.className = 'vote-strip-heading';
     heading.textContent = title;
-    return heading;
+    const plot = document.createElement('div');
+    plot.className = 'vote-strip-plot';
+    plot.dir = 'ltr';
+    const track = document.createElement('div');
+    track.className = 'vote-strip-track';
+    parts.forEach((part, index) => {
+        const segment = document.createElement('span');
+        segment.className = 'vote-strip-segment';
+        segment.style.flex = `0 0 ${part.percent}%`;
+        segment.style.backgroundColor = part.color;
+        segment.title = `${part.name}: ${part.votes}`;
+        if (index !== 1) segment.append(makeVoteComparisonLabel(part, false));
+        track.append(segment);
+    });
+    plot.append(track);
+    const abstention = makeVoteComparisonLabel(parts[1], false);
+    abstention.className = 'vote-strip-abstain';
+    abstention.style.left = `${parts[0].percent + parts[1].percent / 2}%`;
+    plot.append(abstention);
+    strip.append(heading, plot);
+    return strip;
 }
 
-function makeOpeningVoteComparison(results, sides, labels) {
-    const comparison = document.createElement('div');
-    comparison.className = 'opening-vote-comparison';
-    comparison.dataset.voteRoundExtra = '';
-    comparison.dataset.voteRound = 'opening';
-    const total = results.sideA.votes + results.sideB.votes + results.abstain;
-    for (const key of ['sideA', 'sideB']) {
-        const votes = results[key].votes;
-        const percent = total ? votes * 100 / total : 0;
-        const row = document.createElement('div');
-        row.className = 'vote-bar-row';
-        row.dataset.voteSide = key;
-        const caption = document.createElement('div');
-        caption.className = 'vote-bar-label';
-        const name = sides?.[key]?.name || '';
-        const measure = document.createElement('bdi');
-        measure.textContent = `${Math.round(percent)}% (${votes})`;
-        measure.style.color = voteSideColor(results, key);
-        caption.append(name, measure);
-        const track = document.createElement('div');
-        track.className = 'vote-bar-track';
-        track.setAttribute('aria-hidden', 'true');
-        const fill = document.createElement('span');
-        fill.className = 'vote-bar-fill';
-        fill.style.width = `${percent}%`;
-        fill.style.backgroundColor = voteSideColor(results, key);
-        track.append(fill);
-        row.append(caption, track);
-        comparison.append(row);
-    }
-    const meta = document.createElement('p');
-    meta.className = 'opening-vote-meta';
-    const abstain = document.createElement('bdi');
-    abstain.textContent = results.abstain;
-    const voterCount = document.createElement('bdi');
-    voterCount.textContent = total;
-    const note = document.createElement('span');
-    note.append(` · `, voterCount, ` ${labels.modal_voters}`);
-    meta.append(abstain, ` ${labels.modal_abstained}`, note);
-    comparison.append(meta);
-    return comparison;
+function makeVoteComparison(event, opening, closing, labels, chart) {
+    const graphic = document.createElement('div');
+    graphic.className = 'vote-comparison';
+    graphic.dataset.voteRoundExtra = '';
+    const motion = document.createElement('h4');
+    motion.className = 'vote-comparison-motion';
+    motion.textContent = event.motion;
+    chart.querySelector('text')?.remove();
+    chart.classList.add('vote-comparison-dots');
+    chart.setAttribute('role', 'img');
+    chart.setAttribute('aria-label', labels.modal_closing_vote);
+    const closingParts = voteComparisonParts(closing, event.sides, labels);
+    const legend = document.createElement('div');
+    legend.className = 'vote-comparison-legend';
+    legend.dir = 'ltr';
+    closingParts.forEach(part => legend.append(makeVoteComparisonLabel(part, true)));
+    graphic.append(motion, chart, legend,
+        makeVoteComparisonStrip('opening', labels.modal_opening_vote, voteComparisonParts(opening, event.sides, labels)),
+        makeVoteComparisonStrip('closing', labels.modal_closing_vote, closingParts));
+    return graphic;
 }
 
 function renderEventVoteResults(event) {
@@ -637,7 +638,6 @@ function renderEventVoteResults(event) {
     const results = event.results;
     const isRTL = document.documentElement.dir === 'rtl';
     const labels = staticTranslations[document.documentElement.lang] || staticTranslations.he;
-    const closingChart = buildVoteChart(results, event.sides, isRTL);
     const opening = results?.opening;
     const openingResults = opening && {
         sideA: { ...results.sideA, votes: opening.sideA },
@@ -646,21 +646,14 @@ function renderEventVoteResults(event) {
     };
     const validOpening = openingResults && [opening.sideA, opening.sideB, opening.abstain]
         .every(n => Number.isSafeInteger(n) && n >= 0);
-    if (wrap && closingChart && validOpening) {
+    // An older HTML shell can still use its original dashboard and closing chart.
+    const showComparison = wrap && validOpening && getComputedStyle(wrap).getPropertyValue('--vote-comparison-enabled').trim() === '1';
+    const closingChart = buildVoteChart(results, event.sides, showComparison ? false : isRTL);
+    if (closingChart && showComparison) {
         wrap.classList.add('vote-rounds');
-        wrap.insertBefore(makeVoteRoundHeading(labels.modal_closing_vote), dashboard);
-        dashboard.dataset.voteRound = 'closing';
-        closingChart.classList.add('archive-vote-chart');
-        closingChart.setAttribute('style', image.getAttribute('style'));
-        closingChart.setAttribute('role', 'img');
-        closingChart.setAttribute('aria-label', labels.modal_closing_vote);
-        image.hidden = true;
-        closingChart.dataset.voteRoundExtra = '';
-        image.before(closingChart);
-        paintVoteDashboard(dashboard, results, event.sides);
-        wrap.append(makeVoteRoundHeading(labels.modal_opening_vote), makeOpeningVoteComparison(openingResults, event.sides, labels));
-        appendRoundSummary(wrap, openingResults, event.sides, labels.modal_opening_vote, labels);
-        appendRoundSummary(wrap, results, event.sides, labels.modal_closing_vote, labels);
+        dashboard.classList.remove('has-results', 'has-abstain');
+        dashboard.style.display = 'none';
+        wrap.append(makeVoteComparison(event, openingResults, results, labels, closingChart));
         return;
     }
     const chartSource = closingChart
