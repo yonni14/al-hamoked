@@ -69,6 +69,9 @@ const staticTranslations = {
         launch_motion_label: "הנושא המרכזי",
         modal_motion: "נושא הדיון",
         modal_votes: "קולות",
+        modal_opening_vote: "הצבעת פתיחה",
+        modal_closing_vote: "הצבעת סיום",
+        modal_voters: "מצביעים",
         modal_abstained: "נמנעים",
         modal_full_debate: "הדיבייט המלא",
         modal_gallery: "מהאירוע",
@@ -160,6 +163,9 @@ const staticTranslations = {
         launch_motion_label: "Main Topic",
         modal_motion: "Motion",
         modal_votes: "Votes",
+        modal_opening_vote: "Opening vote",
+        modal_closing_vote: "Closing vote",
+        modal_voters: "voters",
         modal_abstained: "Abstained",
         modal_full_debate: "Full Debate",
         modal_gallery: "From the event",
@@ -252,6 +258,9 @@ const staticTranslations = {
         launch_motion_label: "الموضوع الرئيسي",
         modal_motion: "موضوع النقاش",
         modal_votes: "أصوات",
+        modal_opening_vote: "التصويت الافتتاحي",
+        modal_closing_vote: "التصويت الختامي",
+        modal_voters: "مصوّتًا",
         modal_abstained: "امتنعوا",
         modal_full_debate: "النقاش الكامل",
         modal_gallery: "من الحدث",
@@ -520,7 +529,115 @@ function buildVoteChart(results, sides, isRTL) {
     text.setAttribute('style', 'font-size:36px;font-weight:bold;text-anchor:middle;font-family:sans-serif');
     text.textContent = total;
     svg.appendChild(text);
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    return svg;
+}
+
+function paintVoteDashboard(dashboard, results, sides) {
+    dashboard.classList.add('has-results');
+    dashboard.style.display = 'flex';
+    ['A', 'B'].forEach(label => {
+        const key = `side${label}`;
+        const result = results?.[key];
+        dashboard.querySelector(`[data-vote-name="${label}"], #resName${label}`).textContent = sides?.[key]?.name || '';
+        const votes = dashboard.querySelector(`[data-vote-total="${label}"], #resVotes${label}`);
+        votes.textContent = result?.votes ?? '';
+        votes.style.color = typeof result?.color === 'string' && CSS.supports('color', result.color)
+            ? result.color : (label === 'A' ? '#90ED7D' : '#7CB5EC');
+    });
+    const abstain = results?.abstain;
+    const hasAbstain = Number.isSafeInteger(abstain) && abstain > 0;
+    dashboard.classList.toggle('has-abstain', hasAbstain);
+    dashboard.querySelectorAll('.res-abstain-num').forEach(el => { el.textContent = hasAbstain ? abstain : ''; });
+}
+
+function appendRoundSummary(wrap, results, sides, heading, labels) {
+    const counts = [results.sideA.votes, results.abstain || 0, results.sideB.votes];
+    const total = counts.reduce((sum, n) => sum + n, 0);
+    const summary = document.createElement('p');
+    summary.className = 'vote-round-summary';
+    summary.dataset.voteRoundExtra = '';
+    const title = document.createElement('strong');
+    title.textContent = heading;
+    summary.append(title, ` (${total} ${labels.modal_voters}): `);
+    [sides?.sideA?.name, labels.modal_abstained, sides?.sideB?.name].forEach((label, i) => {
+        if (i > 0) summary.append(' · ');
+        const choice = document.createElement('span');
+        choice.className = 'round-choice';
+        const value = document.createElement('bdi');
+        const percent = total ? Math.round(counts[i] * 100 / total) : 0;
+        value.textContent = `${percent}% (${counts[i]})`;
+        choice.append(`${label || ''} `, value);
+        summary.append(choice);
+    });
+    wrap.append(summary);
+}
+
+function renderEventVoteResults(event) {
+    const wrap = document.getElementById('modalVoteResults');
+    const dashboard = document.getElementById('modalResultsDashboard');
+    const image = document.getElementById('resChartImg');
+    if (!dashboard || !image) return;
+    wrap?.querySelectorAll('[data-vote-round-extra]').forEach(el => el.remove());
+    wrap?.classList.remove('vote-rounds');
+    dashboard.removeAttribute('data-vote-round');
+    image.hidden = false;
+    image.removeAttribute('src');
+    const results = event.results;
+    const isRTL = document.documentElement.dir === 'rtl';
+    const labels = staticTranslations[document.documentElement.lang] || staticTranslations.he;
+    const closingChart = buildVoteChart(results, event.sides, isRTL);
+    const opening = results?.opening;
+    const openingResults = opening && {
+        sideA: { ...results.sideA, votes: opening.sideA },
+        sideB: { ...results.sideB, votes: opening.sideB },
+        abstain: opening.abstain
+    };
+    const openingChart = openingResults && buildVoteChart(openingResults, event.sides, isRTL);
+    if (wrap && closingChart && openingChart) {
+        wrap.classList.add('vote-rounds');
+        const openingDashboard = dashboard.cloneNode(true);
+        openingDashboard.removeAttribute('id');
+        openingDashboard.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        openingDashboard.dataset.voteRoundExtra = '';
+        wrap.insertBefore(openingDashboard, dashboard);
+        const rounds = [
+            ['opening', openingDashboard, openingResults, openingChart, labels.modal_opening_vote],
+            ['closing', dashboard, results, closingChart, labels.modal_closing_vote]
+        ];
+        for (const [key, panel, counts, graphic, title] of rounds) {
+            const heading = document.createElement('h4');
+            heading.className = 'motion-label vote-round-title';
+            heading.dataset.voteRoundExtra = '';
+            heading.textContent = title;
+            wrap.insertBefore(heading, panel);
+            panel.dataset.voteRound = key;
+            const img = panel.querySelector('[data-vote-chart]');
+            graphic.classList.add('archive-vote-chart');
+            graphic.setAttribute('style', img.getAttribute('style'));
+            graphic.setAttribute('role', 'img');
+            graphic.setAttribute('aria-label', title);
+            if (panel === dashboard) {
+                img.hidden = true;
+                graphic.dataset.voteRoundExtra = '';
+                img.before(graphic);
+            } else {
+                img.replaceWith(graphic);
+            }
+            paintVoteDashboard(panel, counts, event.sides);
+            appendRoundSummary(wrap, counts, event.sides, title, labels);
+        }
+        return;
+    }
+    const chartSource = closingChart
+        ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(closingChart))
+        : (isRTL ? results?.svgImage : results?.svgImageLtr || results?.svgImage);
+    if (chartSource) {
+        image.src = chartSource;
+        paintVoteDashboard(dashboard, results, event.sides);
+    } else {
+        dashboard.classList.remove('has-results', 'has-abstain');
+        dashboard.style.display = 'none';
+    }
 }
 
 // ==========================================
@@ -911,53 +1028,7 @@ async function loadEventsData(lang = 'he') {
                         document.getElementById('modalMotion').textContent = event.motion;
 
                         // עדכון תוצאות הצבעה
-                        const dashboard = document.getElementById('modalResultsDashboard');
-                        const isRTL = document.documentElement.dir === 'rtl';
-                        const dec22Rounds = event.id === 'gender_segregation_academia' && event.results?.svgImage;
-                        const generatedChart = dec22Rounds ? null : buildVoteChart(event.results, event.sides, isRTL);
-                        const chartSource = generatedChart || (isRTL
-                            ? event.results?.svgImage
-                            : event.results?.svgImageLtr || event.results?.svgImage);
-                        if (dashboard && chartSource) {
-                            dashboard.classList.add('has-results');
-                            dashboard.style.display = 'flex';
-                            document.getElementById('resChartImg').src = chartSource;
-                            if (dec22Rounds) {
-                                const results = event.results;
-                                const rounds = {
-                                    opening: [results.opening?.sideA, results.opening?.abstain, results.opening?.sideB],
-                                    closing: [results.sideA?.votes, results.abstain, results.sideB?.votes]
-                                };
-                                for (const [round, counts] of Object.entries(rounds)) {
-                                    const ready = counts.every(n => Number.isSafeInteger(n) && n >= 0);
-                                    const values = [...counts, ready ? counts.reduce((a, b) => a + b, 0) : ''];
-                                    ['for', 'abstain', 'against', 'total'].forEach((key, i) => {
-                                        dashboard.querySelectorAll(`[data-dec22-count="${round}-${key}"]`).forEach(el => {
-                                            el.textContent = ready ? values[i] : '';
-                                            el.parentElement.hidden = !ready;
-                                        });
-                                    });
-                                }
-                            }
-                            ['A', 'B'].forEach(label => {
-                                const key = `side${label}`;
-                                const result = event.results?.[key];
-                                document.getElementById(`resName${label}`).textContent = event.sides?.[key]?.name || '';
-                                const votes = document.getElementById(`resVotes${label}`);
-                                votes.textContent = result?.votes ?? '';
-                                votes.style.color = typeof result?.color === 'string' && CSS.supports('color', result.color)
-                                    ? result.color : (label === 'A' ? '#90ED7D' : '#7CB5EC');
-                            });
-                            const abVotes = event.results?.abstain;
-                            const hasAb = Number.isSafeInteger(abVotes) && abVotes > 0;
-                            dashboard.classList.toggle('has-abstain', hasAb);
-                            dashboard.querySelectorAll('.res-abstain-num').forEach(el => { el.textContent = hasAb ? abVotes : ''; });
-                        } else if (dashboard) {
-                            dashboard.classList.remove('has-results');
-                            dashboard.classList.remove('has-abstain');
-                            dashboard.style.display = 'none';
-                            document.getElementById('resChartImg').removeAttribute('src');
-                        }
+                        renderEventVoteResults(event);
 
                         // עדכון צדדים בדיבייט במודל
                         const sidesContainer = document.getElementById('modalSides');
