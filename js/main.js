@@ -607,9 +607,6 @@ function makeVoteComparison(event, opening, closing, labels, chart) {
     const graphic = document.createElement('div');
     graphic.className = 'vote-comparison';
     graphic.dataset.voteRoundExtra = '';
-    const motion = document.createElement('h4');
-    motion.className = 'vote-comparison-motion';
-    motion.textContent = event.motion;
     chart.querySelector('text')?.remove();
     chart.classList.add('vote-comparison-dots');
     chart.setAttribute('role', 'img');
@@ -619,7 +616,7 @@ function makeVoteComparison(event, opening, closing, labels, chart) {
     legend.className = 'vote-comparison-legend';
     legend.dir = 'ltr';
     closingParts.forEach(part => legend.append(makeVoteComparisonLabel(part, true)));
-    graphic.append(motion, chart, legend,
+    graphic.append(chart, legend,
         makeVoteComparisonStrip('opening', labels.modal_opening_vote, voteComparisonParts(opening, event.sides, labels)),
         makeVoteComparisonStrip('closing', labels.modal_closing_vote, closingParts));
     return graphic;
