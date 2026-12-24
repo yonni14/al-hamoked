@@ -2023,8 +2023,7 @@ footer {
         margin-bottom: 30px !important;
     }
 
-    #resVotesA,
-    #resVotesB {
+    :is(#resVotesA, #resVotesB, .archive-vote-total) {
         font-size: 1.85rem !important;
         font-weight: 700 !important;
     }
@@ -2708,63 +2707,63 @@ html[dir] .archive-section-outer .event-card-img .event-date {
 
 /* Keep the vote chart visible below its two labels on narrow screens. */
 @media (max-width: 768px) {
-    #modalResultsDashboard.has-results {
+    :is(#modalResultsDashboard, .archive-vote-dashboard).has-results {
         display: grid !important;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 20px;
     }
 
-    #modalResultsDashboard > div {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) > div {
         min-width: 0;
     }
 
-    #modalResultsDashboard > div:nth-child(1) {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(1) {
         grid-column: 1;
         grid-row: 1;
     }
 
-    #modalResultsDashboard > div:nth-child(3) {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(3) {
         grid-column: 2;
         grid-row: 1;
     }
 
-    #modalResultsDashboard > div:nth-child(2) {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(2) {
         grid-column: 1 / -1;
         grid-row: 2;
         padding: 0 !important;
     }
 
-    #resChartImg {
+    :is(#resChartImg, .archive-vote-chart) {
         width: 180px !important;
         max-width: 100% !important;
     }
 }
 
 /* Abstained voters: a small figure - one line under the chart on desktop, between the sides on mobile. */
-#resAbstainD,
-#resAbstainM {
+:is(#resAbstainD, .archive-abstain-desktop),
+:is(#resAbstainM, .archive-abstain-mobile) {
     display: none;
 }
 
-#modalResultsDashboard.has-abstain #resAbstainD {
+:is(#modalResultsDashboard, .archive-vote-dashboard).has-abstain :is(#resAbstainD, .archive-abstain-desktop) {
     display: block;
     margin-top: 10px;
 }
 
 @media (max-width: 768px) {
-    #modalResultsDashboard.has-abstain {
+    :is(#modalResultsDashboard, .archive-vote-dashboard).has-abstain {
         grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     }
 
-    #modalResultsDashboard.has-abstain > div:nth-child(3) {
+    :is(#modalResultsDashboard, .archive-vote-dashboard).has-abstain > div:nth-child(3) {
         grid-column: 3;
     }
 
-    #modalResultsDashboard.has-abstain #resAbstainD {
+    :is(#modalResultsDashboard, .archive-vote-dashboard).has-abstain :is(#resAbstainD, .archive-abstain-desktop) {
         display: none;
     }
 
-    #modalResultsDashboard.has-abstain #resAbstainM {
+    :is(#modalResultsDashboard, .archive-vote-dashboard).has-abstain :is(#resAbstainM, .archive-abstain-mobile) {
         display: block;
         grid-column: 2;
         grid-row: 1;
@@ -2773,37 +2772,37 @@ html[dir] .archive-section-outer .event-card-img .event-date {
 }
 
 /* Vote labels follow the outside edges in both text directions. */
-#modalResultsDashboard > div:nth-child(1) {
+:is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(1) {
     text-align: start !important;
 }
 
-#modalResultsDashboard > div:nth-child(3) {
+:is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(3) {
     text-align: end !important;
 }
 
-#modalResultsDashboard > div:nth-child(3) > div,
-#resVotesB {
+:is(#modalResultsDashboard, .archive-vote-dashboard) > div:nth-child(3) > div,
+:is(#resVotesB, .archive-vote-total-b) {
     text-align: end !important;
 }
 
 @media (max-width: 768px) {
-    #modalResultsDashboard h4 {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) h4 {
         overflow-wrap: anywhere;
     }
 }
 @media (max-width: 768px) {
-    #modalResultsDashboard h4 {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) h4 {
         width: 100%;
     }
 }
 @media (max-width: 374px) {
-    #modalResultsDashboard {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) {
         padding-inline: 15px !important;
     }
 }
 
 @media (max-width: 400px) {
-    #modalResultsDashboard h4 {
+    :is(#modalResultsDashboard, .archive-vote-dashboard) h4 {
         font-size: 1rem !important;
     }
 }
