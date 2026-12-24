@@ -82,7 +82,9 @@
     margin-inline: auto;
     border-radius: 6px;
 }
-#dec22ResultsSummary > div { display: none; }
+#dec22ResultsSummary > div, #dec22ResultsSummary [hidden],
+#modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #resAbstainD { display: none; }
+#dec22ResultsSummary .round-choice { white-space: nowrap; }
 #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-results.svg"]) #dec22ResultsSummary {
     margin-top: .7rem;
     font-size: .93rem;
@@ -288,12 +290,12 @@ html:lang(ar) #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-res
                             style="width: 100%; max-width: 305px; height: auto;">
 
                         <div id="dec22ResultsSummary">
-                            <div lang="he"><strong>הצבעת פתיחה</strong>: בעד <bdi>27%</bdi> · נמנעים <bdi>13%</bdi> · נגד <bdi>60%</bdi><br>
-                                <strong>הצבעת סיום</strong>: בעד <bdi>24%</bdi> · נמנעים <bdi>5%</bdi> · נגד <bdi>71%</bdi></div>
-                            <div lang="en"><strong>Opening vote</strong>: For <bdi>27%</bdi> · Abstained <bdi>13%</bdi> · Against <bdi>60%</bdi><br>
-                                <strong>Closing vote</strong>: For <bdi>24%</bdi> · Abstained <bdi>5%</bdi> · Against <bdi>71%</bdi></div>
-                            <div lang="ar"><strong>التصويت الافتتاحي</strong>: مع <bdi>27%</bdi> · امتناع <bdi>13%</bdi> · ضد <bdi>60%</bdi><br>
-                                <strong>التصويت الختامي</strong>: مع <bdi>24%</bdi> · امتناع <bdi>5%</bdi> · ضد <bdi>71%</bdi></div>
+                            <div lang="he"><strong>הצבעת פתיחה</strong><span hidden> (<bdi data-dec22-count="opening-total"></bdi> מצביעים)</span>: <span class="round-choice">בעד <bdi>27%</bdi><span hidden> (<bdi data-dec22-count="opening-for"></bdi>)</span></span> · <span class="round-choice">נמנעים <bdi>13%</bdi><span hidden> (<bdi data-dec22-count="opening-abstain"></bdi>)</span></span> · <span class="round-choice">נגד <bdi>60%</bdi><span hidden> (<bdi data-dec22-count="opening-against"></bdi>)</span></span><br>
+                                <strong>הצבעת סיום</strong><span hidden> (<bdi data-dec22-count="closing-total"></bdi> מצביעים)</span>: <span class="round-choice">בעד <bdi>24%</bdi><span hidden> (<bdi data-dec22-count="closing-for"></bdi>)</span></span> · <span class="round-choice">נמנעים <bdi>5%</bdi><span hidden> (<bdi data-dec22-count="closing-abstain"></bdi>)</span></span> · <span class="round-choice">נגד <bdi>71%</bdi><span hidden> (<bdi data-dec22-count="closing-against"></bdi>)</span></span></div>
+                            <div lang="en"><strong>Opening vote</strong><span hidden> (<bdi data-dec22-count="opening-total"></bdi> voters)</span>: <span class="round-choice">For <bdi>27%</bdi><span hidden> (<bdi data-dec22-count="opening-for"></bdi>)</span></span> · <span class="round-choice">Abstained <bdi>13%</bdi><span hidden> (<bdi data-dec22-count="opening-abstain"></bdi>)</span></span> · <span class="round-choice">Against <bdi>60%</bdi><span hidden> (<bdi data-dec22-count="opening-against"></bdi>)</span></span><br>
+                                <strong>Closing vote</strong><span hidden> (<bdi data-dec22-count="closing-total"></bdi> voters)</span>: <span class="round-choice">For <bdi>24%</bdi><span hidden> (<bdi data-dec22-count="closing-for"></bdi>)</span></span> · <span class="round-choice">Abstained <bdi>5%</bdi><span hidden> (<bdi data-dec22-count="closing-abstain"></bdi>)</span></span> · <span class="round-choice">Against <bdi>71%</bdi><span hidden> (<bdi data-dec22-count="closing-against"></bdi>)</span></span></div>
+                            <div lang="ar"><strong>التصويت الافتتاحي</strong><span hidden> (<bdi data-dec22-count="opening-total"></bdi> مصوّتًا)</span>: <span class="round-choice">مع <bdi>27%</bdi><span hidden> (<bdi data-dec22-count="opening-for"></bdi>)</span></span> · <span class="round-choice">امتناع <bdi>13%</bdi><span hidden> (<bdi data-dec22-count="opening-abstain"></bdi>)</span></span> · <span class="round-choice">ضد <bdi>60%</bdi><span hidden> (<bdi data-dec22-count="opening-against"></bdi>)</span></span><br>
+                                <strong>التصويت الختامي</strong><span hidden> (<bdi data-dec22-count="closing-total"></bdi> مصوّتًا)</span>: <span class="round-choice">مع <bdi>24%</bdi><span hidden> (<bdi data-dec22-count="closing-for"></bdi>)</span></span> · <span class="round-choice">امتناع <bdi>5%</bdi><span hidden> (<bdi data-dec22-count="closing-abstain"></bdi>)</span></span> · <span class="round-choice">ضد <bdi>71%</bdi><span hidden> (<bdi data-dec22-count="closing-against"></bdi>)</span></span></div>
                         </div>
                         <div id="resAbstainD">
                             <span class="res-abstain-num" style="font-size: 1.15rem; font-weight: 700;"></span>
@@ -620,7 +622,7 @@ html:lang(ar) #modalResultsDashboard:has(#resChartImg[src$="event-2026-12-22-res
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script src="js/tickets-config.js?v=2"></script>
     <script src="js/tickets.js?v=2"></script>
-    <script src="js/main.js?v=archive-20261223"></script>
+    <script src="js/main.js?v=archive-20261224-counts"></script>
     <script src="js/gallery-order.js?v=articles-20261202"></script>
     <script src="js/newsletter.js?v=1"></script>
 </body>
