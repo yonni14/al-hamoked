@@ -913,7 +913,8 @@ async function loadEventsData(lang = 'he') {
                         // עדכון תוצאות הצבעה
                         const dashboard = document.getElementById('modalResultsDashboard');
                         const isRTL = document.documentElement.dir === 'rtl';
-                        const generatedChart = buildVoteChart(event.results, event.sides, isRTL);
+                        const dec22Rounds = event.id === 'gender_segregation_academia' && event.results?.svgImage;
+                        const generatedChart = dec22Rounds ? null : buildVoteChart(event.results, event.sides, isRTL);
                         const chartSource = generatedChart || (isRTL
                             ? event.results?.svgImage
                             : event.results?.svgImageLtr || event.results?.svgImage);
@@ -921,6 +922,23 @@ async function loadEventsData(lang = 'he') {
                             dashboard.classList.add('has-results');
                             dashboard.style.display = 'flex';
                             document.getElementById('resChartImg').src = chartSource;
+                            if (dec22Rounds) {
+                                const results = event.results;
+                                const rounds = {
+                                    opening: [results.opening?.sideA, results.opening?.abstain, results.opening?.sideB],
+                                    closing: [results.sideA?.votes, results.abstain, results.sideB?.votes]
+                                };
+                                for (const [round, counts] of Object.entries(rounds)) {
+                                    const ready = counts.every(n => Number.isSafeInteger(n) && n >= 0);
+                                    const values = [...counts, ready ? counts.reduce((a, b) => a + b, 0) : ''];
+                                    ['for', 'abstain', 'against', 'total'].forEach((key, i) => {
+                                        dashboard.querySelectorAll(`[data-dec22-count="${round}-${key}"]`).forEach(el => {
+                                            el.textContent = ready ? values[i] : '';
+                                            el.parentElement.hidden = !ready;
+                                        });
+                                    });
+                                }
+                            }
                             ['A', 'B'].forEach(label => {
                                 const key = `side${label}`;
                                 const result = event.results?.[key];
