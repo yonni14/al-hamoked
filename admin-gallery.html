@@ -172,6 +172,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 <div id="pendingView" class="note" hidden><h2 id="pT"></h2><p id="pP"></p></div>
 <div id="usersView" hidden><p id="umsg" role="status" class="lead"></p><div id="ulist"></div></div>
 <div id="eventsView" hidden></div>
+<div id="tasksView" hidden></div>
 <div id="photosView" hidden>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="bar" id="bar">
@@ -196,7 +197,7 @@ var C=window.ALHAMOKED_TICKETS_CONFIG,B=C.supabaseUrl.replace(/\/$/,''),$=functi
 var photosLoaded=false,token=null,scopes=[],cur=null,saved={},draft={},sel=null,drag=null,undoId=null;
 
 /* ---- sections, access, sign-up, reset ---- */
-var SECTIONS=[{id:'photos',label:'ניהול תמונות'},{id:'events',label:'אירועים'}];
+var SECTIONS=[{id:'photos',label:'ניהול תמונות'},{id:'events',label:'אירועים'},{id:'tasks',label:'משימות'}];
 var REDIR=location.origin+'/admin-gallery.html';
 function rpc(n,b){return api('/rest/v1/rpc/'+n,{method:'POST',body:b||{}})}
 function authPost(path,body,method,tk){return fetch(B+path,{method:method||'POST',headers:{apikey:C.anonKey,Authorization:'Bearer '+(tk||C.anonKey),'Content-Type':'application/json'},body:JSON.stringify(body)})}
@@ -214,7 +215,7 @@ $('forgot').addEventListener('submit',function(e){e.preventDefault();msg('שול
  authPost('/auth/v1/recover?redirect_to='+encodeURIComponent(REDIR),{email:$('fem').value.trim()}).then(function(r){msg(r.ok?'נשלח קישור לאיפוס סיסמה':'השליחה נכשלה, נסו שוב בעוד כמה דקות')}).catch(function(){msg('השליחה נכשלה')})});
 $('newpw').addEventListener('submit',function(e){e.preventDefault();msg('שומר...');
  authPost('/auth/v1/user',{password:$('npw').value},'PUT',token).then(function(r){if(!r.ok)throw 0;$('npw').value='';return enter()}).catch(function(){msg('השמירה נכשלה')})});
-function note(t,p){['photosView','usersView','eventsView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p||'';$('pP').hidden=!p}
+function note(t,p){['photosView','usersView','eventsView','tasksView'].forEach(function(v){$(v).hidden=true});$('secnav').hidden=true;$('pendingView').hidden=false;$('pT').textContent=t;$('pP').textContent=p||'';$('pP').hidden=!p}
 function enter(){msg('בודק הרשאות...');
  return rpc('alhamoked_my_access').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(ac){
   $('loginWrap').hidden=true;$('app').hidden=false;$('out').hidden=false;msg('');
@@ -228,9 +229,22 @@ function enter(){msg('בודק הרשאות...');
   nav.hidden=secs.length<2;$('pendingView').hidden=true;openSection(secs[0].id)}).catch(function(){$('loginWrap').hidden=false;$('app').hidden=true;msg('הכניסה נכשלה')})}
 function openSection(id){
  [].forEach.call($('secnav').children,function(b){b.classList.toggle('on',b.getAttribute('data-s')===id)});
- $('photosView').hidden=id!=='photos'||!photosLoaded;$('usersView').hidden=id!=='users';$('eventsView').hidden=id!=='events';if(id==='events')evLoad();
+ $('photosView').hidden=id!=='photos'||!photosLoaded;$('usersView').hidden=id!=='users';$('eventsView').hidden=id!=='events';$('tasksView').hidden=id!=='tasks';if(id==='events')evLoad();if(id==='tasks')tasksOpen();
  if(id==='photos'&&!photosLoaded)load().catch(function(){note('שגיאה','לא הצלחנו לטעון את התמונות. נסו לרענן.')});
  if(id==='users')loadUsers()}
+var tasksOpened=false;
+function tasksOpen(){var v=$('tasksView');if(tasksOpened)return;
+ v.innerHTML='<p class="lead">טוען את המשימות...</p>';
+ rpc('alhamoked_app_link',{p_key:'tasks_app'}).then(function(r){return r.json()}).then(function(o){
+  if(!o||!o.url)throw 0;tasksOpened=true;
+  if(o.embed){
+   v.innerHTML='<div class="hd"><h2>משימות הצוות</h2><span class="sp"></span><a class="b" href="'+esc(o.url)+'" target="_blank" rel="noopener">פתיחה בחלון חדש</a></div>'+
+    '<iframe src="'+esc(o.url)+'" title="משימות הצוות" style="width:100%;height:calc(100vh - 180px);min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>';
+  }else{
+   v.innerHTML='<div class="card" style="text-align:center;padding:40px 18px"><h3 style="margin:0 0 16px">משימות הצוות</h3>'+
+    '<a class="b p" style="min-height:48px;padding:0 26px" href="'+esc(o.url)+'" target="_blank" rel="noopener">פתיחת המשימות</a></div>';
+  }
+ }).catch(function(){v.innerHTML='<div class="card"><h3>משימות הצוות</h3><p class="lead">לא הצלחנו לטעון את המשימות כאן.</p></div>'})}
 function umsg(t,ok){$('umsg').textContent=t||'';$('umsg').className='lead'+(ok?' ok':'')}
 function loadUsers(){umsg('טוען...');return rpc('alhamoked_admin_list').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(L){umsg('');renderUsers(L)}).catch(function(){umsg('הטעינה נכשלה')})}
 var ST={pending:'ממתין לאישור',approved:'מאושר',blocked:'חסום'};
