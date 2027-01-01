@@ -157,7 +157,9 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 .cvrow{display:flex;gap:10px;align-items:center;margin-top:6px;flex-wrap:wrap}.cvimg{height:96px;width:auto;max-width:160px;border-radius:10px;object-fit:cover;border:1px solid var(--line)}
 .spimg{height:64px;width:64px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
 .it .at{position:absolute;inset-inline:0;bottom:0;padding:18px 8px 7px;font-size:11px;line-height:1.25;color:#fff;background:linear-gradient(180deg,transparent,rgba(12,35,43,.85));pointer-events:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-</style></head><body>
+</style>
+<link rel="stylesheet" href="css/tasks-admin.css">
+</head><body>
 <header class="top"><div class="top-in"><img src="assets/logos/white-logo.svg" alt="על המוקד"><h1>ניהול האתר</h1><span class="sp"></span><button class="b" id="out" type="button" hidden>יציאה</button></div></header>
 <main>
 <section id="loginWrap" class="lg"><h2 id="lgT">כניסה לניהול</h2>
@@ -170,7 +172,25 @@ main{max-width:1120px;margin:0 auto;padding:22px 20px 140px}
 <nav class="secnav" id="secnav" hidden></nav>
 <div id="pendingView" class="note" hidden><h2 id="pT"></h2><p id="pP"></p></div>
 <div id="eventsView" hidden></div>
-<div id="tasksView" hidden></div>
+<div id="tasksView" hidden>
+<p class="lead" id="boot">טוען...</p>
+<section id="view" hidden>
+<div class="hd"><h2 id="vtitle">משימות הצוות</h2><span class="sp"></span><button class="b t" id="newb" type="button" hidden>+ משימה חדשה</button></div>
+<div class="wk" id="wk" hidden></div>
+<div class="fl-row">
+<div class="pchips" id="pchips" hidden></div>
+<div class="fl-row2">
+<input class="srch" id="q" placeholder="חיפוש משימה, אדם או תחום">
+<select class="sel" id="fd"><option value="">כל התחומים</option></select>
+<select class="sel" id="fs"><option value="">כל הסטטוסים</option><option>עוד לא התחיל</option><option>בתהליך</option><option>בוצע</option></select>
+<button class="tgl" id="furg" type="button">דחוף בלבד</button>
+<button class="tgl" id="farch" type="button" hidden>בארכיון</button>
+</div>
+</div>
+<div class="tkl" id="list"></div>
+</section>
+<div id="panelWrap"></div>
+</div>
 <div id="photosView" hidden>
 <div class="tabs" id="tabs" role="tablist"></div>
 <div class="bar" id="bar">
@@ -225,19 +245,10 @@ function openSection(id){
  $('photosView').hidden=id!=='photos'||!photosLoaded;$('eventsView').hidden=id!=='events';$('tasksView').hidden=id!=='tasks';if(id==='events')evLoad();if(id==='tasks')tasksOpen();
  if(id==='photos'&&!photosLoaded)load().catch(function(){note('שגיאה','לא הצלחנו לטעון את התמונות. נסו לרענן.')});
 }
-var tasksOpened=false;
-function tasksOpen(){var v=$('tasksView');if(tasksOpened)return;
- v.innerHTML='<p class="lead">טוען את המשימות...</p>';
- rpc('alhamoked_app_link',{p_key:'tasks_app'}).then(function(r){return r.json()}).then(function(o){
-  if(!o||!o.url)throw 0;tasksOpened=true;
-  if(o.embed){
-   v.innerHTML='<div class="hd"><h2>משימות הצוות</h2><span class="sp"></span><a class="b" href="'+esc(o.url)+'" target="_blank" rel="noopener">פתיחה בחלון חדש</a></div>'+
-    '<iframe src="'+esc(o.url)+'" title="משימות הצוות" style="width:100%;height:calc(100vh - 180px);min-height:520px;border:1px solid var(--line);border-radius:14px;background:#fff"></iframe>';
-  }else{
-   v.innerHTML='<div class="card" style="text-align:center;padding:40px 18px"><h3 style="margin:0 0 16px">משימות הצוות</h3>'+
-    '<a class="b p" style="min-height:48px;padding:0 26px" href="'+esc(o.url)+'" target="_blank" rel="noopener">פתיחת המשימות</a></div>';
-  }
- }).catch(function(){v.innerHTML='<div class="card"><h3>משימות הצוות</h3><p class="lead">לא הצלחנו לטעון את המשימות כאן.</p></div>'})}
+var tasksStarted=false;
+function tasksOpen(){if(tasksStarted)return;tasksStarted=true;
+ if(!window.AlHamokedTasks){$('tasksView').innerHTML='<div class="card"><h3>משימות הצוות</h3><p class="lead">לא הצלחנו לטעון את המשימות כאן.</p></div>';return}
+ window.AlHamokedTasks.start(token).catch(function(){var b=$('boot');if(b){b.textContent='הטעינה נכשלה. נסו לרענן.';b.className='lead err';b.hidden=false}})}
 (function(){var h=location.hash.replace(/^#/,'');if(!h)return;var p=new URLSearchParams(h);
  if(p.get('error_description')){history.replaceState(null,'',location.pathname);msg('הקישור לא תקין או שפג תוקפו');showAuth('forgot');msg('הקישור לא תקין או שפג תוקפו');return}
  if(p.get('access_token')){token=p.get('access_token');var ty=p.get('type');history.replaceState(null,'',location.pathname);
@@ -410,4 +421,7 @@ $('adda').onclick=function(){artSheet(null)};
 $('edita').onclick=function(){var o=draft[cur].order,p=sel!==null&&by()[o[sel]];if(p&&p.article&&p.added)artSheet(p)};
 $('out').onclick=function(){token=null;location.reload()};
 })();
-</script></body></html>
+</script>
+<script>window.ALHAMOKED_TASKS_DEFER=1;</script>
+<script src="js/tasks.js"></script>
+</body></html>
