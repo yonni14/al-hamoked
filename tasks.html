@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c232b">
+<title>על המוקד | משימות הצוות</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="css/tasks.css">
+
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <img src="assets/logos/white-logo.svg" alt="על המוקד" onerror="this.style.visibility='hidden'">
+  <h1>משימות הצוות</h1><span class="sp"></span>
+  <button class="b" id="out" type="button" hidden>יציאה</button>
+</div></header>
+<main>
+  <p class="lead" id="boot">טוען…</p>
+
+  <section class="lg" id="login" hidden>
+    <h2>כניסה</h2>
+    <p>כניסה עם החשבון של האדמין.</p>
+    <form class="f" id="lform">
+      <input id="em" type="email" placeholder="אימייל" required dir="ltr" autocomplete="username">
+      <input id="pw" type="password" placeholder="סיסמה" required autocomplete="current-password">
+      <button class="b t" type="submit">כניסה</button>
+    </form>
+    <p id="lmsg" role="status" style="margin:12px 0 0"></p>
+  </section>
+
+  <section id="view" hidden>
+    <div class="hd"><h2 id="vtitle">המשימות שלי</h2><span class="sp"></span>
+      <button class="b t" id="newb" type="button" hidden>+ משימה חדשה</button></div>
+    <div class="wk" id="wk" hidden></div>
+    <div class="fl-row">
+      <div class="pchips" id="pchips" hidden></div>
+      <div class="fl-row2">
+        <input class="srch" id="q" placeholder="חיפוש משימה, אדם או תחום">
+        <select class="sel" id="fd"><option value="">כל התחומים</option></select>
+        <select class="sel" id="fs">
+          <option value="">כל הסטטוסים</option>
+          <option>עוד לא התחיל</option><option>בתהליך</option><option>בוצע</option>
+        </select>
+        <button class="tgl" id="furg" type="button">דחוף בלבד</button>
+        <button class="tgl" id="farch" type="button" hidden>בארכיון</button>
+      </div>
+    </div>
+    <div class="tkl" id="list"></div>
+  </section>
+</main>
+<div id="panelWrap"></div>
+
+<script src="js/tasks-app.js?v=2"></script>
+</body>
+</html>
